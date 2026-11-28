@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T12:11:23.349Z",
+ "exportedAt": "2026-11-28T12:33:37.255Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -344,6 +344,41 @@
       "player": "mwze5oupj1p1ao",
       "date": "2026-11-28",
       "addedAt": 1795867856403
+     },
+     "Nasus": {
+      "name": "Nasus",
+      "champId": "Nasus",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795869145172
+     },
+     "Milio": {
+      "name": "Milio",
+      "champId": "Milio",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795869156792
+     },
+     "Zilean": {
+      "name": "Zilean",
+      "champId": "Zilean",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795869162891
+     },
+     "Nocturne": {
+      "name": "Nocturne",
+      "champId": "Nocturne",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795869173166
+     },
+     "Sona": {
+      "name": "Sona",
+      "champId": "Sona",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795869187254
      }
     },
     "losses": [
@@ -602,7 +637,9 @@
     "rounds": []
    }
   },
-  "completed": {},
+  "completed": {
+   "fifty-champions": "2026-11-28"
+  },
   "milestones": {},
   "pentakills": [
    {
@@ -615,6 +652,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T12:10:56.403Z"
+  "updatedAt": "2026-11-28T12:33:07.254Z"
  }
 }
