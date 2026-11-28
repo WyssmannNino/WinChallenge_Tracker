@@ -1278,8 +1278,9 @@ p.mini-legend { margin-top: .6rem; }
 .wall-tile.won .wall-name { color: #e9d5ff; }
 .wall-img .mini-count { font-size: clamp(.6rem, calc(var(--tile) * .14), .85rem); }
 
-/* Vollbild (echt oder Overlay-Fallback) */
-.champ-wall:fullscreen, .champ-wall.pseudo-fs {
+/* Vollbild: Seite im Vollbildmodus, die Wand liegt als Overlay darüber */
+.wall-fs { overflow: hidden; }
+.wall-fs .champ-wall {
   position: fixed;
   inset: 0;
   z-index: 400;
@@ -1295,10 +1296,38 @@ p.mini-legend { margin-top: .6rem; }
     radial-gradient(circle at 85% 15%, rgba(163, 230, 53, .1) 0%, transparent 45%),
     var(--bg-forest);
 }
-.champ-wall::backdrop { background: var(--bg-forest); }
+.wall-fs .nav, .wall-fs .footer { visibility: hidden; }
+/* Die Einblend-Animation (transform) würde das fixierte Overlay sonst an .view statt am Bildschirm ausrichten */
+.wall-fs .view { animation: none; transform: none; }
+.wall-fs .live-badge { z-index: 450; }
 
 @media (max-width: 640px) {
   .wall-bar { flex-direction: column; align-items: stretch; }
   .wall-actions { justify-content: space-between; }
   .wall-grid { gap: 4px; }
 }
+
+/* Live-Signal (öffentliche Seite) */
+.live-badge {
+  position: fixed;
+  left: 1rem; bottom: 1rem;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  border: 1px solid #2e4d35;
+  background: rgba(16, 32, 21, .9);
+  color: #86efac;
+  font: 700 .75rem var(--font);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lcd-text); box-shadow: 0 0 8px var(--lcd-text); animation: livePulse 2s ease-in-out infinite; }
+@keyframes livePulse { 50% { opacity: .35; } }
+.live-badge.flash { animation: liveFlash 1.2s ease; }
+@keyframes liveFlash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 4px rgba(57, 255, 20, .35), 0 0 22px rgba(57, 255, 20, .6); border-color: var(--lcd-text); } }
+@media (max-width: 640px) { .live-badge { left: .5rem; bottom: .5rem; } }
+.wall-mode .live-badge { left: auto; right: 1rem; }
+@media (max-width: 640px) { .wall-mode .live-badge { right: .5rem; } }
