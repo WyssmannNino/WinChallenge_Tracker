@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T20:22:07.559Z",
+ "exportedAt": "2026-11-28T20:44:17.850Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -397,6 +397,24 @@
       "addedAt": 1795897297557,
       "source": "first-roll",
       "roundId": "mx0uvrf9ohv6tm"
+     },
+     "Gragas": {
+      "name": "Gragas",
+      "champId": "Gragas",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795898645779,
+      "source": "first-roll",
+      "roundId": "mx0vonpvhu32t6"
+     },
+     "Poppy": {
+      "name": "Poppy",
+      "champId": "Poppy",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795898645779,
+      "source": "first-roll",
+      "roundId": "mx0vonpvhu32t6"
      }
     },
     "losses": [
@@ -687,6 +705,20 @@
       },
       "note": "",
       "addedAt": 1795897297557
+     },
+     {
+      "id": "mx0vonpvhu32t6",
+      "date": "2026-11-28",
+      "win": true,
+      "champs": {
+       "mwze5oupb27ufe": "Caitlyn",
+       "mwze5oupvpqjvs": "Janna",
+       "mwze5oupaeqjjh": "Gragas",
+       "mwze5oupj1p1ao": "Poppy",
+       "mwze5oupcf67l2": "Fizz"
+      },
+      "note": "",
+      "addedAt": 1795898645779
      }
     ]
    },
@@ -840,6 +872,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T20:21:37.557Z"
+  "updatedAt": "2026-11-28T20:44:05.780Z"
  }
 }
