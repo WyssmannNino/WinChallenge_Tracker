@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T12:37:44.435Z",
+ "exportedAt": "2026-11-28T12:39:26.726Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -379,13 +379,6 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-28",
       "addedAt": 1795869187254
-     },
-     "Ahri": {
-      "name": "Ahri",
-      "champId": "Ahri",
-      "player": null,
-      "date": "2026-11-28",
-      "addedAt": 1795869434425
      }
     },
     "losses": [
@@ -659,6 +652,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T12:37:14.433Z"
+  "updatedAt": "2026-11-28T12:38:56.724Z"
  }
 }
