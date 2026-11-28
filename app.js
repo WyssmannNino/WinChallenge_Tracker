@@ -280,7 +280,9 @@ const PUBLIC_VIEWS = { pentas: true, players: true, stats: false, log: false };
 /** Wie lange nach der letzten Änderung automatisch veröffentlicht wird (ms). */
 const PUBLISH_DELAY = 30000;
 /** Wie oft die öffentliche Seite nach einem neuen Stand schaut (ms). */
-const PUBLIC_REFRESH = 60000;
+const PUBLIC_REFRESH = 15000;
+/** Repo für den Live-Checker. Leer lassen = automatisch aus der GitHub-Pages-Adresse ermitteln. */
+const PUBLIC_REPO = { owner: "", repo: "" };
 
 /* Technische Konstanten */
 const APP_ID       = "lol-win-challenge-tracker";
@@ -1185,18 +1187,15 @@ function renderPublicCollection(def, root) {
     const t = e.target.closest(".wall-tile");
     if (t) toast(`${t.dataset.name}: ${t.dataset.tip}`, t.classList.contains("won") ? "shroom" : "info");
   });
-  // Echtes Vollbild (Fullscreen-API), Fallback für Geräte ohne (z. B. iPhone): Overlay
+  // Vollbild: die ganze Seite geht in den Vollbildmodus (Fullscreen-API), die Wand füllt ihn aus.
+  // So bleibt der Vollbildmodus erhalten, wenn der Live-Checker die Ansicht neu zeichnet.
+  // Fallback für Geräte ohne Fullscreen-API (z. B. iPhone): nur Overlay.
   $("[data-fs]", root).addEventListener("click", () => {
-    const active = document.fullscreenElement === wall || wall.classList.contains("pseudo-fs");
-    if (active) {
-      if (document.fullscreenElement) document.exitFullscreen();
-      wall.classList.remove("pseudo-fs");
-    } else if (wall.requestFullscreen) {
-      wall.requestFullscreen().catch(() => wall.classList.add("pseudo-fs"));
-    } else {
-      wall.classList.add("pseudo-fs");
-    }
-    setTimeout(fitWall, 60);
+    if (document.body.classList.contains("wall-fs")) { exitWallFullscreen(); return; }
+    document.body.classList.add("wall-fs");
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    setTimeout(fitWall, 80);
   });
   apply();
   requestAnimationFrame(fitWall);
@@ -1207,7 +1206,7 @@ function fitWall() {
   const wall = $("#champWall");
   const grid = $("#wallGrid");
   if (!wall || !grid) return;
-  const fs = document.fullscreenElement === wall || wall.classList.contains("pseudo-fs");
+  const fs = document.body.classList.contains("wall-fs");
   const btn = $("[data-fs]", wall);
   if (btn) btn.textContent = fs ? "✕ Vollbild beenden" : "⛶ Vollbild";
   const n = $$(".wall-tile:not([hidden])", grid).length;
@@ -1236,7 +1235,22 @@ function fitWall() {
   grid.classList.toggle("with-names", names);
 }
 window.addEventListener("resize", () => { clearTimeout(fitWall.t); fitWall.t = setTimeout(fitWall, 80); });
-document.addEventListener("fullscreenchange", () => setTimeout(fitWall, 60));
+document.addEventListener("fullscreenchange", () => {
+  // Esc beendet den Browser-Vollbildmodus → auch die Vollbild-Wand schliessen
+  if (!document.fullscreenElement && document.body.classList.contains("wall-fs") && document.documentElement.requestFullscreen) {
+    document.body.classList.remove("wall-fs");
+  }
+  setTimeout(fitWall, 60);
+});
+// Esc schliesst die Vollbild-Wand auch im Overlay-Modus (ohne Browser-Vollbild)
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.body.classList.contains("wall-fs") && !$(".modal-backdrop")) exitWallFullscreen();
+});
+function exitWallFullscreen() {
+  document.body.classList.remove("wall-fs");
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  setTimeout(fitWall, 60);
+}
 
 function renderPublicCounter(def, root) {
   const d = dataOf(def);
@@ -2846,30 +2860,129 @@ function updatePublishBadge() {
 }
 setInterval(() => { if (pubState === "pending") updatePublishBadge(); }, 1000);
 
-/* ---------- Öffentliche Seite: data.json laden und regelmässig aktualisieren ---------- */
+/* ---------- Öffentliche Seite: Live-Checker ----------
+   1. Weg (schnell): Alle 15 s fragt die Seite die GitHub-API nach dem neuesten Commit von data.json.
+      Der Browser schickt dabei automatisch "If-None-Match" mit – solange sich nichts geändert hat,
+      antwortet GitHub nur "304 Not Modified" (zählt nicht gegen das API-Limit).
+      Gibt es einen neuen Commit, wird data.json direkt in dieser Version von raw.githubusercontent.com
+      geladen – ohne auf den Neubau von GitHub Pages (~1 Min.) zu warten.
+   2. Weg (Fallback): data.json von der eigenen Seite (GitHub Pages) laden, z. B. bei API-Limit. */
 let publicStamp = null;
 let publicMissing = false;
+let liveSha = null;
+let liveMode = "pages";          // "api" | "pages"
+let liveLastCheck = 0;
+let liveChecking = false;
 
-async function loadPublicData({ silent = false } = {}) {
+/** owner/repo aus https://<owner>.github.io/<repo>/ ermitteln (oder aus PUBLIC_REPO). */
+const LIVE_REPO = (() => {
+  if (PUBLIC_REPO.owner && PUBLIC_REPO.repo) return PUBLIC_REPO;
+  const host = location.hostname;
+  if (!host.endsWith(".github.io")) return null;
+  const owner = host.split(".")[0];
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return { owner, repo: seg && !seg.includes(".") ? decodeURIComponent(seg) : `${owner}.github.io` };
+})();
+if (LIVE_REPO) liveMode = "api";
+
+/** Neuen Stand übernehmen (nur wenn er sich wirklich geändert hat). */
+function applyPublicData(parsed) {
+  const stamp = parsed.exportedAt || parsed.state?.updatedAt || "";
+  if (publicStamp !== null && stamp === publicStamp) return false;   // nichts Neues
+  const first = publicStamp === null;
+  state = normalizeState(parsed.state || parsed);
+  publicStamp = stamp;
+  publicMissing = !stamp;
+  checkCompletions(true);
+  render();
+  if (!first) {
+    toast("🔄 DING! Neuer Stand geladen.", "success");
+    flashLive();
+  }
+  return true;
+}
+
+async function loadViaApi() {
+  const { owner, repo } = LIVE_REPO;
+  const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const res = await fetch(`${base}/commits?path=${encodeURIComponent(DATA_URL)}&per_page=1`, {
+    cache: "no-cache",                                   // Browser fragt mit ETag nach → 304 wenn unverändert
+    headers: { Accept: "application/vnd.github+json" },
+  });
+  if (res.status === 403 || res.status === 429) throw Object.assign(new Error("API-Limit"), { limit: true });
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  const [commit] = await res.json();
+  if (!commit) throw new Error("Kein Commit für data.json");
+  if (commit.sha === liveSha) return;                    // nichts Neues
+  const raw = await fetch(`https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${commit.sha}/${DATA_URL}`);
+  if (!raw.ok) throw new Error(`raw ${raw.status}`);
+  applyPublicData(await raw.json());
+  liveSha = commit.sha;
+}
+
+async function loadViaPages() {
+  const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  applyPublicData(await res.json());
+}
+
+/** Einmal prüfen (API, sonst Pages). */
+async function checkForUpdates() {
+  if (liveChecking) return;
+  liveChecking = true;
   try {
-    const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const parsed = await res.json();
-    const stamp = parsed.exportedAt || parsed.state?.updatedAt || "";
-    if (publicStamp !== null && stamp === publicStamp) return;   // nichts Neues
-    const first = publicStamp === null;
-    state = normalizeState(parsed.state || parsed);
-    publicStamp = stamp;
-    publicMissing = !stamp;
-    if (first) silent = false;                                    // beim ersten Laden kein Toast
-    checkCompletions(true);
-    render();
-    if (silent) toast("🔄 DING! Neuer Stand geladen.", "success");
+    if (liveMode === "api") {
+      try { await loadViaApi(); }
+      catch (e) {
+        if (e.limit) { liveMode = "pages"; setTimeout(() => { if (LIVE_REPO) liveMode = "api"; }, 10 * 60 * 1000); }
+        await loadViaPages();
+      }
+    } else {
+      await loadViaPages();
+    }
   } catch (err) {
     if (!state) state = normalizeState(defaultState());
     if (!publicStamp) { publicMissing = true; render(); }
-    console.info("data.json nicht ladbar:", err.message);
+    console.info("Stand nicht ladbar:", err.message);
+  } finally {
+    liveChecking = false;
+    liveLastCheck = Date.now();
+    updateLiveBadge();
   }
+}
+
+/** Kleines "🟢 Live"-Signal unten links (nur öffentliche Seite). Klick = sofort prüfen. */
+function updateLiveBadge() {
+  if (!READONLY) return;
+  let el = $("#liveBadge");
+  if (!el) {
+    el = document.createElement("button");
+    el.id = "liveBadge";
+    el.type = "button";
+    el.className = "live-badge";
+    el.addEventListener("click", () => checkForUpdates());
+    document.body.append(el);
+  }
+  const ago = liveLastCheck ? Math.round((Date.now() - liveLastCheck) / 1000) : null;
+  el.innerHTML = `<span class="live-dot"></span> Live${liveMode === "pages" ? " (langsam)" : ""}`;
+  el.title = `Aktualisiert sich automatisch alle ${PUBLIC_REFRESH / 1000} s${ago !== null ? ` · zuletzt geprüft vor ${ago} s` : ""} · Klick = jetzt prüfen`;
+}
+function flashLive() {
+  const el = $("#liveBadge");
+  if (!el) return;
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+}
+
+/** Prüf-Schleife: nur solange der Tab sichtbar ist; beim Zurückkehren sofort prüfen. */
+function startLiveChecker() {
+  checkForUpdates();
+  setInterval(() => { if (!document.hidden) checkForUpdates(); }, PUBLIC_REFRESH);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - liveLastCheck > 5000) checkForUpdates();
+  });
+  setInterval(updateLiveBadge, 5000);
 }
 
 /* ==========================================================================
@@ -2925,6 +3038,7 @@ function render() {
   document.body.classList.toggle("is-readonly", READONLY);
   document.body.classList.toggle("slim-header", READONLY && route.view !== "dashboard");
   document.body.classList.toggle("wall-mode", READONLY && !!def && def.type === "collection");
+  if (!document.body.classList.contains("wall-mode") && document.body.classList.contains("wall-fs")) exitWallFullscreen();
   if (def) (READONLY && TYPES[def.type].renderPublic ? TYPES[def.type].renderPublic : TYPES[def.type].render)(def, root);
   else if (route.view === "log") renderLog(root);
   else if (route.view === "champs") renderChampStats(root);
@@ -2944,8 +3058,7 @@ function init() {
   if (READONLY) {
     // Öffentliche Seite: Stand kommt aus data.json, wird regelmässig neu geladen
     state = normalizeState(defaultState());
-    loadPublicData();
-    setInterval(() => loadPublicData({ silent: true }), PUBLIC_REFRESH);
+    startLiveChecker();
     const foot = $(".footer p");
     if (foot) foot.textContent = "🍄 Bandle-City Pfadfinderkodex §800W: Hier seht ihr den offiziellen Stand der Gruppe. Neue Einträge erscheinen nach 1–2 Minuten automatisch.";
     $(".turntable-hint")?.remove();
