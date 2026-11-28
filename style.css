@@ -1241,3 +1241,64 @@ p.mini-legend { margin-top: .6rem; }
 .ms-compact .ms-icon { font-size: .8rem; }
 .ms-compact .ms-n { font-size: .8rem; }
 .ms-compact .ms + .ms::before { display: none; }
+
+/* 16. CHAMPION-WAND (öffentliche Vollbild-Ansicht von "50 Champions") --------- */
+.wall-mode .microwave-shell { display: none; }
+.wall-mode .container { max-width: none; padding-left: 1.2rem; padding-right: 1.2rem; }
+.wall-mode .view { gap: .8rem; }
+.champ-wall { padding: .9rem 1rem .6rem; }
+.wall-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.wall-title { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+.wall-head { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.wall-h1 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); color: var(--accent-gold); font-weight: 900; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+.wall-sub { font-family: var(--mono); font-size: .85rem; color: #86efac; }
+.wall-count { font-size: 1.35rem; color: var(--lcd-text); text-shadow: 0 0 8px rgba(57, 255, 20, .5); }
+.wall-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+
+.wall-grid { --tile: 56px; display: grid; gap: 6px; justify-content: center; }
+.wall-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: default; min-width: 0; }
+.wall-img {
+  position: relative;
+  display: block;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: calc(var(--tile) * .16);
+  overflow: hidden;
+  border: 2px solid #22382a;
+  background: #0b170e;
+  transition: transform .15s ease, box-shadow .2s, border-color .2s;
+}
+.wall-img .champ-img { width: 100%; height: 100%; font-size: calc(var(--tile) * .3); }
+.wall-tile.open .champ-img { filter: grayscale(1) brightness(.36); opacity: .8; }
+.wall-tile.won .wall-img { border: 3px solid var(--accent-shroom); box-shadow: 0 0 calc(var(--tile) * .18) var(--accent-shroom-glow); }
+.wall-tile:hover .wall-img { transform: scale(1.12); border-color: var(--accent-gold); z-index: 2; position: relative; }
+.wall-tile.open:hover .champ-img { filter: grayscale(.25) brightness(.85); opacity: 1; }
+.wall-name { display: none; max-width: calc(var(--tile) + 6px); font-size: clamp(10px, calc(var(--tile) * .14), 15px); line-height: 1.15; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dim); }
+.with-names .wall-name { display: block; }
+.wall-tile.won .wall-name { color: #e9d5ff; }
+.wall-img .mini-count { font-size: clamp(.6rem, calc(var(--tile) * .14), .85rem); }
+
+/* Vollbild (echt oder Overlay-Fallback) */
+.champ-wall:fullscreen, .champ-wall.pseudo-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0;
+  border: 0;
+  padding: 1rem 1.4rem .6rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(168, 85, 247, .14) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(163, 230, 53, .1) 0%, transparent 45%),
+    var(--bg-forest);
+}
+.champ-wall::backdrop { background: var(--bg-forest); }
+
+@media (max-width: 640px) {
+  .wall-bar { flex-direction: column; align-items: stretch; }
+  .wall-actions { justify-content: space-between; }
+  .wall-grid { gap: 4px; }
+}
