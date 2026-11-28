@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T15:19:22.356Z",
+ "exportedAt": "2026-11-28T16:05:43.477Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -730,6 +730,31 @@
       "champ": "Galio",
       "date": "2026-11-28",
       "addedAt": 1795879132355
+     },
+     "mwze5oupb27ufe|support": {
+      "champ": "Thresh",
+      "date": "2026-11-28",
+      "addedAt": 1795881898666
+     },
+     "mwze5oupvpqjvs|top": {
+      "champ": "Teemo",
+      "date": "2026-11-28",
+      "addedAt": 1795881902335
+     },
+     "mwze5oupaeqjjh|jungle": {
+      "champ": "Sylas",
+      "date": "2026-11-28",
+      "addedAt": 1795881905559
+     },
+     "mwze5oupj1p1ao|mid": {
+      "champ": "Brand",
+      "date": "2026-11-28",
+      "addedAt": 1795881910013
+     },
+     "mwze5oupcf67l2|adc": {
+      "champ": "Yasuo",
+      "date": "2026-11-28",
+      "addedAt": 1795881913475
      }
     },
     "losses": []
@@ -739,7 +764,8 @@
    }
   },
   "completed": {
-   "fifty-champions": "2026-11-28"
+   "fifty-champions": "2026-11-28",
+   "every-lane": "2026-11-28"
   },
   "milestones": {},
   "pentakills": [
@@ -753,6 +779,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T15:18:52.355Z"
+  "updatedAt": "2026-11-28T16:05:13.476Z"
  }
 }
