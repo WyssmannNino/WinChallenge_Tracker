@@ -1,3 +1,9 @@
+# Admin Site
+https://wyssmannnino.github.io/WinChallenge_Tracker/admin.html
+
+# Dashboard
+https://wyssmannnino.github.io/WinChallenge_Tracker/
+
 # 🍄 Teemos Mikrowellen-Tracker ⚡
 
 *Aufwärmen statt Inten!* Statische Website (HTML, CSS, Vanilla JavaScript), mit der ihr eure gemeinsamen League-of-Legends-Win-Challenges trackt.
