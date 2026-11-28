@@ -42,6 +42,8 @@ const LANES = [
  *
  * type "counter"    – Zähler mit Ziel. Jede Runde ist Win oder Loss, nur Wins zählen.
  *                     goal: Zahl, championPerPlayer: true/false (Champion-Feld pro Spieler)
+ *                     alsoCountsFor: "<id einer collection>" – Champions aus gewonnenen Runden werden dort
+ *                     automatisch eingetragen, falls sie noch fehlen (z. B. First Roll → 50 Champions)
  * type "collection" – Sammlung eindeutiger Einträge.
  *                     goal: Zahl, source: "champions" (Grid aus Data Dragon) oder "text" (nur Freitext)
  * type "matrix"     – Matrix Spieler × Kategorie. Ziel = Anzahl Spieler × Anzahl Spalten.
@@ -67,6 +69,7 @@ const CHALLENGES = [
     goal: 10,
     milestones: [15, 20, 30, 50],
     championPerPlayer: true,
+    alsoCountsFor: "fifty-champions",            // gewonnene Champions zählen auch für "50 Champions"
   },
   {
     id: "every-lane",
@@ -492,12 +495,66 @@ let initializing = true;
 /** Zentrale Änderungsfunktion: ändern → speichern → Abschlüsse prüfen → neu zeichnen. */
 function commit(mutator) {
   mutator(state);
+  syncLinkedWins();
   saveState();
   checkCompletions();
   render();
 }
 
 const dataOf     = def => state.challenges[def.id];
+
+/**
+ * Verknüpfte Challenges (alsoCountsFor): Champions aus gewonnenen Runden einer Zähler-Challenge
+ * werden automatisch in der Sammlung eingetragen, wenn sie dort noch fehlen. Die Einträge merken
+ * sich ihre Herkunft (source + roundId). Wird die Runde gelöscht oder auf "abgelaufen" gesetzt,
+ * verschwindet auch der übernommene Win wieder. Läuft nur im Admin und nur mit Champion-Liste.
+ * Gibt true zurück, wenn sich etwas geändert hat.
+ */
+function syncLinkedWins() {
+  if (READONLY || !DD.champions.length) return false;
+  let changed = false;
+  for (const src of CHALLENGES.filter(d => d.type === "counter" && d.alsoCountsFor)) {
+    const target = CHALLENGES.find(d => d.id === src.alsoCountsFor && d.type === "collection");
+    if (!target) continue;
+    const t = state.challenges[target.id];
+    const rounds = state.challenges[src.id].rounds;
+    // Champions (ID) aus gewonnenen Runden mit Runde/Spieler
+    const wins = new Map();
+    for (const r of [...rounds].sort((a, b) => sortKey(a).localeCompare(sortKey(b)))) {
+      if (!r.win) continue;
+      for (const [pid, name] of Object.entries(r.champs || {})) {
+        if (!name) continue;
+        const c = findChamp(name);
+        const key = c ? c.id : `txt:${norm(name)}`;
+        if (!wins.has(key)) wins.set(key, { c, name: c ? c.name : name, player: pid, round: r });
+      }
+    }
+    // 1) Übernommene Einträge entfernen, deren Runde es nicht mehr gibt (oder die nicht mehr gewonnen ist)
+    for (const [key, e] of Object.entries(t.entries)) {
+      if (e.source !== src.id) continue;
+      const w = wins.get(key);
+      if (w && w.round.id === e.roundId) continue;
+      delete t.entries[key];
+      changed = true;
+      // Gibt es weitere Wins dieses Champions, rückt der älteste nach
+      const same = r => (r.champId && r.champId === e.champId) || norm(r.name) === norm(e.name);
+      const next = [...t.repeats].filter(same).sort((a, b) => sortKey(a).localeCompare(sortKey(b)))[0];
+      if (next) {
+        t.repeats = t.repeats.filter(r => r.id !== next.id);
+        t.entries[key] = { name: next.name, champId: next.champId, player: next.player, date: next.date, addedAt: next.addedAt };
+      }
+    }
+    // 2) Fehlende Champions übernehmen
+    const won = collectionWonMap(t);
+    for (const [key, w] of wins) {
+      if (w.c ? won.has(w.c.id) : t.entries[key]) continue;
+      t.entries[key] = { name: w.name, champId: w.c ? w.c.id : null, player: w.player, date: w.round.date || null,
+                         addedAt: w.round.addedAt || Date.now(), source: src.id, roundId: w.round.id };
+      changed = true;
+    }
+  }
+  return changed;
+}
 const playerById = id => state.players.find(p => p.id === id);
 const playerName = id => (id ? (playerById(id)?.name ?? "Ehem. Spieler") : "");
 
@@ -567,6 +624,7 @@ async function loadDataDragon(rerender = true) {
       useFallbackChampions();
     }
   }
+  if (state && !READONLY && syncLinkedWins()) saveState();
   if (state) checkCompletions(true);
   render();
 }
@@ -652,7 +710,7 @@ const TYPES = {
     logItems: (def, d) => [
       ...Object.values(d.entries).map(e => ({
         def, date: e.date, addedAt: e.addedAt, win: true, champ: e.champId || e.name,
-        html: `<b>${esc(e.name)}</b> aufgewärmt${e.player ? ` <span class="muted">· ${esc(playerName(e.player))}</span>` : ""}`,
+        html: `<b>${esc(e.name)}</b> aufgewärmt${e.player ? ` <span class="muted">· ${esc(playerName(e.player))}</span>` : ""}${e.source ? ` <span class="muted">· 🔗 aus ${esc(CHALLENGES.find(x => x.id === e.source)?.title || e.source)}</span>` : ""}`,
       })),
       ...d.repeats.map(r => ({
         def, date: r.date, addedAt: r.addedAt, win: true, champ: r.champId || r.name,
@@ -664,7 +722,8 @@ const TYPES = {
       })),
     ],
     games: (def, d) => [
-      ...Object.values(d.entries).map(e => ({ champ: e.champId || e.name, win: true, player: e.player, date: e.date, addedAt: e.addedAt })),
+      // Übernommene Wins (source) sind schon in ihrer Herkunfts-Challenge gezählt → nicht doppelt
+      ...Object.values(d.entries).filter(e => !e.source).map(e => ({ champ: e.champId || e.name, win: true, player: e.player, date: e.date, addedAt: e.addedAt })),
       ...d.repeats.map(r => ({ champ: r.champId || r.name, win: true, player: r.player, date: r.date, addedAt: r.addedAt })),
       ...d.losses.map(l => ({ champ: l.champId || l.name, win: false, player: l.player, date: l.date, addedAt: l.addedAt })),
     ],
@@ -1044,6 +1103,7 @@ function openCollectionModal(def, { key, name, champId }) {
         ${rec ? `<div class="muted small">Gesamtbilanz über alle Challenges: ${recordHtml(rec)}</div>` : ""}</div>
     </div>
     ${isWon ? `<p class="hint" style="margin:0">🍄 Der 1. Win (${who(first)}) zählt für die Challenge. Weitere Wins zählen für Bilanz und Champion-Statistik.</p>` : ""}
+    ${isWon && first.source ? `<p class="hint linked-hint" style="margin:0">🔗 Dieser Win wurde automatisch aus <b>${esc(CHALLENGES.find(x => x.id === first.source)?.title || first.source)}</b> übernommen. Zum Entfernen dort die Runde löschen.</p>` : ""}
     ${resultToggleHtml("win", isWon ? "🔁 Nochmals aufgewärmt (Win)" : "🔥 Aufgewärmt (Win)")}
     <div class="form-grid">
       <label class="field"><span>Gespielt von (optional)</span><select name="player">${playerOptions(ui.lastPlayer)}</select></label>
@@ -1054,7 +1114,7 @@ function openCollectionModal(def, { key, name, champId }) {
 
   const winLabel = isWon ? "🔁 Weiteren Win eintragen" : "🔥 Als aufgewärmt markieren!";
   const actions = [];
-  if (isWon) actions.push({ label: "❄️ 1. Win entfernen", kind: "danger", align: "start", onClick: async () => {
+  if (isWon && !first.source) actions.push({ label: "❄️ 1. Win entfernen", kind: "danger", align: "start", onClick: async () => {
     const msg = repeats.length
       ? `Den 1. Win von ${name} entfernen? Der nächste Win rückt nach und zählt dann für die Challenge.`
       : `${name} wirklich zurück ins Tiefkühlfach legen? Der Win wird entfernt.`;
@@ -1349,7 +1409,7 @@ function renderCounter(def, root) {
           </div>
           ${def.championPerPlayer && state.players.length ? `
           <fieldset class="champ-fields">
-            <legend>Champions pro Spieler (optional, zählen für die Champion-Statistik)</legend>
+            <legend>Champions pro Spieler (optional, zählen für die Champion-Statistik${def.alsoCountsFor ? ` und bei Wins auch für „${esc(CHALLENGES.find(x => x.id === def.alsoCountsFor)?.title || def.alsoCountsFor)}“` : ""})</legend>
             <div class="form-grid">
               ${state.players.map(p => `
                 <label class="field"><span>${esc(p.name)}</span>
@@ -1395,16 +1455,21 @@ function renderCounter(def, root) {
     }
     const win = f.result.value === "win";
     if (win) playDing(); else playHum();
+    const linked = def.alsoCountsFor && CHALLENGES.find(x => x.id === def.alsoCountsFor);
+    const before = linked ? Object.keys(dataOf(linked).entries).length : 0;
     commit(s => {
       s.challenges[def.id].rounds.push({
         id: uid(), date: f.date.value || null, win, champs, note: f.note.value.trim(), addedAt: Date.now(),
       });
     });
     toast(win ? `🔥 DING! ${def.title}-Win eingetragen!` : "⏰ Abgelaufen! Die Runde ist gespeichert, zählt aber nicht zum Ziel.", win ? "success" : "info");
+    const added = linked ? Object.keys(dataOf(linked).entries).length - before : 0;
+    if (added > 0) toast(`🔗 ${added} neue${added === 1 ? "r" : ""} Champion${added === 1 ? "" : "s"} auch bei „${linked.title}“ aufgewärmt!`, "shroom");
   });
 
   $$("[data-del]", root).forEach(btn => btn.addEventListener("click", async () => {
-    if (!(await confirmDialog("Diese Runde wirklich aus der Mikrowelle nehmen und löschen?", { okLabel: "🗑️ Löschen", danger: true }))) return;
+    const linkedTitle = def.alsoCountsFor && CHALLENGES.find(x => x.id === def.alsoCountsFor)?.title;
+    if (!(await confirmDialog(`Diese Runde wirklich aus der Mikrowelle nehmen und löschen?${linkedTitle ? ` Daraus übernommene Champions verschwinden auch aus „${linkedTitle}“.` : ""}`, { okLabel: "🗑️ Löschen", danger: true }))) return;
     commit(s => { s.challenges[def.id].rounds = s.challenges[def.id].rounds.filter(r => r.id !== btn.dataset.del); });
   }));
 }
@@ -2488,6 +2553,7 @@ async function applyImportedState(parsed, sourceLabel) {
   const ok = await confirmDialog(`${sourceLabel}${when} mit ${s.players.length} Spielern laden? Der aktuelle Stand wird ersetzt.`, { okLabel: "📥 Laden" });
   if (!ok) return false;
   state = normalizeState(s);
+  syncLinkedWins();
   checkCompletions(true);
   saveState();
   animateRings = true;
