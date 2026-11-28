@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T14:54:19.599Z",
+ "exportedAt": "2026-11-28T15:19:22.356Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -705,6 +705,31 @@
       "champ": "Pantheon",
       "date": "2026-11-28",
       "addedAt": 1795877656750
+     },
+     "mwze5oupb27ufe|adc": {
+      "champ": "Lucian",
+      "date": "2026-11-28",
+      "addedAt": 1795879114455
+     },
+     "mwze5oupvpqjvs|support": {
+      "champ": "Karma",
+      "date": "2026-11-28",
+      "addedAt": 1795879118678
+     },
+     "mwze5oupaeqjjh|top": {
+      "champ": "Irelia",
+      "date": "2026-11-28",
+      "addedAt": 1795879123919
+     },
+     "mwze5oupj1p1ao|jungle": {
+      "champ": "Briar",
+      "date": "2026-11-28",
+      "addedAt": 1795879128106
+     },
+     "mwze5oupcf67l2|mid": {
+      "champ": "Galio",
+      "date": "2026-11-28",
+      "addedAt": 1795879132355
      }
     },
     "losses": []
@@ -728,6 +753,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T14:54:16.750Z"
+  "updatedAt": "2026-11-28T15:18:52.355Z"
  }
 }
