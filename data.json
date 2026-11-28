@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T10:56:18.511Z",
+ "exportedAt": "2026-11-28T11:21:28.341Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -577,8 +577,17 @@
     "mode": "ARAM",
     "note": "",
     "addedAt": 1795825784411
+   },
+   {
+    "id": "mx0bkh5wokcurh",
+    "addedAt": 1795864858340,
+    "player": "mwze5oupvpqjvs",
+    "mode": "",
+    "date": "2026-11-28",
+    "note": "",
+    "champ": "Garen"
    }
   ],
-  "updatedAt": "2026-11-28T10:39:41.193Z"
+  "updatedAt": "2026-11-28T11:20:58.340Z"
  }
 }
