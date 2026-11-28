@@ -1,34 +1,584 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": null,
+ "exportedAt": "2026-11-28T10:50:04.967Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
   "players": [
    {
-    "id": "mwzrxhctiswkvt",
+    "id": "mwze5oupb27ufe",
     "name": "Nino"
    },
    {
-    "id": "mwzrxhct03nj1a",
-    "name": "Spieler2"
+    "id": "mwze5oupvpqjvs",
+    "name": "Nao"
    },
    {
-    "id": "mwzrxhctb7i3ki",
-    "name": "Spieler3"
+    "id": "mwze5oupaeqjjh",
+    "name": "Rämsli"
    },
    {
-    "id": "mwzrxhctma7fyz",
-    "name": "Spieler4"
+    "id": "mwze5oupj1p1ao",
+    "name": "Dolan"
    },
    {
-    "id": "mwzrxhctd9ywz2",
-    "name": "Spieler5"
+    "id": "mwze5oupcf67l2",
+    "name": "Wiesel"
    }
   ],
-  "challenges": {},
+  "challenges": {
+   "fifty-champions": {
+    "entries": {
+     "Irelia": {
+      "name": "Irelia",
+      "champId": "Irelia",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-27",
+      "addedAt": 1795808835261
+     },
+     "Aatrox": {
+      "name": "Aatrox",
+      "champId": "Aatrox",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-27",
+      "addedAt": 1795808870737
+     },
+     "Morgana": {
+      "name": "Morgana",
+      "champId": "Morgana",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-27",
+      "addedAt": 1795808878812
+     },
+     "Annie": {
+      "name": "Annie",
+      "champId": "Annie",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-27",
+      "addedAt": 1795808884413
+     },
+     "Senna": {
+      "name": "Senna",
+      "champId": "Senna",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-27",
+      "addedAt": 1795808889974
+     },
+     "Zaahen": {
+      "name": "Zaahen",
+      "champId": "Zaahen",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-27",
+      "addedAt": 1795811401634
+     },
+     "Janna": {
+      "name": "Janna",
+      "champId": "Janna",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-27",
+      "addedAt": 1795811409779
+     },
+     "Akali": {
+      "name": "Akali",
+      "champId": "Akali",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-27",
+      "addedAt": 1795811420070
+     },
+     "Rumble": {
+      "name": "Rumble",
+      "champId": "Rumble",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-27",
+      "addedAt": 1795811430445
+     },
+     "Mel": {
+      "name": "Mel",
+      "champId": "Mel",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-27",
+      "addedAt": 1795811439530
+     },
+     "Rengar": {
+      "name": "Rengar",
+      "champId": "Rengar",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-27",
+      "addedAt": 1795812687261
+     },
+     "LeeSin": {
+      "name": "Lee Sin",
+      "champId": "LeeSin",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-27",
+      "addedAt": 1795812699093
+     },
+     "Blitzcrank": {
+      "name": "Blitzcrank",
+      "champId": "Blitzcrank",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-27",
+      "addedAt": 1795812720677
+     },
+     "XinZhao": {
+      "name": "Xin Zhao",
+      "champId": "XinZhao",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-27",
+      "addedAt": 1795812741794
+     },
+     "Fizz": {
+      "name": "Fizz",
+      "champId": "Fizz",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-27",
+      "addedAt": 1795812755852
+     },
+     "Yorick": {
+      "name": "Yorick",
+      "champId": "Yorick",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-27",
+      "addedAt": 1795815191227
+     },
+     "Shaco": {
+      "name": "Shaco",
+      "champId": "Shaco",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-27",
+      "addedAt": 1795815236608
+     },
+     "Smolder": {
+      "name": "Smolder",
+      "champId": "Smolder",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-27",
+      "addedAt": 1795815265828
+     },
+     "Renekton": {
+      "name": "Renekton",
+      "champId": "Renekton",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-27",
+      "addedAt": 1795815277516
+     },
+     "MonkeyKing": {
+      "name": "Wukong",
+      "champId": "MonkeyKing",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795823596230
+     },
+     "MissFortune": {
+      "name": "Miss Fortune",
+      "champId": "MissFortune",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795823606061
+     },
+     "Soraka": {
+      "name": "Soraka",
+      "champId": "Soraka",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795823617294
+     },
+     "Vi": {
+      "name": "Vi",
+      "champId": "Vi",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795823624651
+     },
+     "Brand": {
+      "name": "Brand",
+      "champId": "Brand",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795823633931
+     },
+     "Gnar": {
+      "name": "Gnar",
+      "champId": "Gnar",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795826947393
+     },
+     "Skarner": {
+      "name": "Skarner",
+      "champId": "Skarner",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795826958584
+     },
+     "Ashe": {
+      "name": "Ashe",
+      "champId": "Ashe",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795826965309
+     },
+     "Zoe": {
+      "name": "Zoe",
+      "champId": "Zoe",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795826977733
+     },
+     "Sivir": {
+      "name": "Sivir",
+      "champId": "Sivir",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795826983824
+     },
+     "Darius": {
+      "name": "Darius",
+      "champId": "Darius",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795829608888
+     },
+     "Gwen": {
+      "name": "Gwen",
+      "champId": "Gwen",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795829614250
+     },
+     "Trundle": {
+      "name": "Trundle",
+      "champId": "Trundle",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795829625539
+     },
+     "JarvanIV": {
+      "name": "Jarvan IV.",
+      "champId": "JarvanIV",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795829634208
+     },
+     "Rakan": {
+      "name": "Rakan",
+      "champId": "Rakan",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795834019554
+     },
+     "Seraphine": {
+      "name": "Seraphine",
+      "champId": "Seraphine",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795834030613
+     },
+     "Camille": {
+      "name": "Camille",
+      "champId": "Camille",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795834042305
+     },
+     "Orianna": {
+      "name": "Orianna",
+      "champId": "Orianna",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795834080977
+     },
+     "Ryze": {
+      "name": "Ryze",
+      "champId": "Ryze",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795835766947
+     },
+     "Viego": {
+      "name": "Viego",
+      "champId": "Viego",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795835774875
+     },
+     "Caitlyn": {
+      "name": "Caitlyn",
+      "champId": "Caitlyn",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795835789163
+     },
+     "Ezreal": {
+      "name": "Ezreal",
+      "champId": "Ezreal",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795835801527
+     }
+    },
+    "losses": [
+     {
+      "id": "mwzj0l81lrtjf3",
+      "name": "Fiddlesticks",
+      "champId": "Fiddlesticks",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-27",
+      "addedAt": 1795816901233
+     },
+     {
+      "id": "mwzj0tsztrf4o4",
+      "name": "Twitch",
+      "champId": "Twitch",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-27",
+      "addedAt": 1795816912355
+     },
+     {
+      "id": "mwzj0zqisran0h",
+      "name": "Shen",
+      "champId": "Shen",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-27",
+      "addedAt": 1795816920042
+     },
+     {
+      "id": "mwzj16ncmloag6",
+      "name": "Hecarim",
+      "champId": "Hecarim",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-27",
+      "addedAt": 1795816929000
+     },
+     {
+      "id": "mwzj1e6dd4cb30",
+      "name": "Seraphine",
+      "champId": "Seraphine",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-27",
+      "addedAt": 1795816938757
+     },
+     {
+      "id": "mwzj1sgo3k7p96",
+      "name": "Kled",
+      "champId": "Kled",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-27",
+      "addedAt": 1795816957272
+     },
+     {
+      "id": "mwzj20gqh5jyzn",
+      "name": "Pantheon",
+      "champId": "Pantheon",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-27",
+      "addedAt": 1795816967642
+     },
+     {
+      "id": "mwzj296u54q3ut",
+      "name": "Fiddlesticks",
+      "champId": "Fiddlesticks",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-27",
+      "addedAt": 1795816978950
+     },
+     {
+      "id": "mwzj2i0e4q6mfv",
+      "name": "Nidalee",
+      "champId": "Nidalee",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-27",
+      "addedAt": 1795816990382
+     },
+     {
+      "id": "mwzj2vena47fs4",
+      "name": "Zyra",
+      "champId": "Zyra",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-27",
+      "addedAt": 1795817007743
+     },
+     {
+      "id": "mwzocq98mqrdcy",
+      "name": "Twitch",
+      "champId": "Twitch",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795825865707
+     },
+     {
+      "id": "mwzocv3l828r48",
+      "name": "Rammus",
+      "champId": "Rammus",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795825871985
+     },
+     {
+      "id": "mwzod06odoyb0w",
+      "name": "Zed",
+      "champId": "Zed",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795825878576
+     },
+     {
+      "id": "mwzodliolrgtyq",
+      "name": "Malphite",
+      "champId": "Malphite",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795825906224
+     },
+     {
+      "id": "mwzoeq8bsdh19w",
+      "name": "Zoe",
+      "champId": "Zoe",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795825958987
+     },
+     {
+      "id": "mwzq1bte9ldgdw",
+      "name": "Seraphine",
+      "champId": "Seraphine",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795828693009
+     },
+     {
+      "id": "mwzq1h1o4kt4a2",
+      "name": "Taric",
+      "champId": "Taric",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795828699788
+     },
+     {
+      "id": "mwzq1m89523nci",
+      "name": "Kindred",
+      "champId": "Kindred",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795828706504
+     },
+     {
+      "id": "mwzq1xn1e5o53z",
+      "name": "Maokai",
+      "champId": "Maokai",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795828721293
+     },
+     {
+      "id": "mwzq2are79dlqi",
+      "name": "Lux",
+      "champId": "Lux",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795828738298
+     },
+     {
+      "id": "mwzrm250a3qm0c",
+      "name": "Graves",
+      "champId": "Graves",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795831339860
+     },
+     {
+      "id": "mwzrmbc94stp1n",
+      "name": "Fiddlesticks",
+      "champId": "Fiddlesticks",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795831351785
+     },
+     {
+      "id": "mwzrmgcoc2p7xe",
+      "name": "Amumu",
+      "champId": "Amumu",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795831358280
+     },
+     {
+      "id": "mwzrmoc39wpy1l",
+      "name": "LeBlanc",
+      "champId": "Leblanc",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795831368627
+     },
+     {
+      "id": "mwzsgxobdq64qr",
+      "name": "Aurora",
+      "champId": "Aurora",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795832780411
+     },
+     {
+      "id": "mwzsh2li9xw9kg",
+      "name": "LeBlanc",
+      "champId": "Leblanc",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795832786790
+     },
+     {
+      "id": "mwzsh77rw4zpvg",
+      "name": "Sett",
+      "champId": "Sett",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795832792774
+     },
+     {
+      "id": "mwzshgpajrdiaz",
+      "name": "Cho'Gath",
+      "champId": "Chogath",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795832805070
+     }
+    ],
+    "repeats": [
+     {
+      "id": "mwzmbc0qirh443",
+      "name": "Annie",
+      "champId": "Annie",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795822441360
+     }
+    ]
+   },
+   "first-roll": {
+    "rounds": []
+   },
+   "every-lane": {
+    "cells": {},
+    "losses": []
+   },
+   "deadlock": {
+    "rounds": []
+   }
+  },
   "completed": {},
-  "pentakills": []
+  "milestones": {},
+  "pentakills": [
+   {
+    "id": "mwzoazizdd85mt",
+    "player": "mwze5oupcf67l2",
+    "champ": "Miss Fortune",
+    "date": "2026-11-28",
+    "mode": "ARAM",
+    "note": "",
+    "addedAt": 1795825784411
+   }
+  ],
+  "updatedAt": "2026-11-28T10:39:41.193Z"
  }
 }
