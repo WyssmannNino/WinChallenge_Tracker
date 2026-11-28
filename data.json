@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T11:23:35.012Z",
+ "exportedAt": "2026-11-28T11:27:13.049Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -577,8 +577,17 @@
     "mode": "ARAM",
     "note": "",
     "addedAt": 1795825784411
+   },
+   {
+    "id": "mx0brv5452rlqx",
+    "addedAt": 1795865203048,
+    "player": "mwze5oupvpqjvs",
+    "mode": "",
+    "date": "2026-11-28",
+    "note": "",
+    "champ": "Aatrox"
    }
   ],
-  "updatedAt": "2026-11-28T11:23:05.011Z"
+  "updatedAt": "2026-11-28T11:26:43.048Z"
  }
 }
