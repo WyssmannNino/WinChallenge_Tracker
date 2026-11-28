@@ -1,6 +1,3 @@
-# Admin Site
-https://wyssmannnino.github.io/WinChallenge_Tracker/admin.html
-
 # Dashboard
 https://wyssmannnino.github.io/WinChallenge_Tracker/
 
