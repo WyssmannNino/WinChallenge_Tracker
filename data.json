@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T22:04:02.361Z",
+ "exportedAt": "2026-11-28T23:43:56.844Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -815,6 +815,20 @@
       },
       "note": "",
       "addedAt": 1795903412357
+     },
+     {
+      "id": "mx123b09rg7exn",
+      "date": "2026-11-28",
+      "win": false,
+      "champs": {
+       "mwze5oupb27ufe": "Tahm Kench",
+       "mwze5oupvpqjvs": "Jinx",
+       "mwze5oupaeqjjh": "Taric",
+       "mwze5oupj1p1ao": "Thresh",
+       "mwze5oupcf67l2": "Nautilus"
+      },
+      "note": "",
+      "addedAt": 1795909406841
      }
     ]
    },
@@ -977,6 +991,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-28T22:03:32.357Z"
+  "updatedAt": "2026-11-28T23:43:26.842Z"
  }
 }
