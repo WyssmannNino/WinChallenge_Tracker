@@ -1,0 +1,34 @@
+{
+ "app": "lol-win-challenge-tracker",
+ "format": 1,
+ "exportedAt": null,
+ "state": {
+  "app": "lol-win-challenge-tracker",
+  "version": 1,
+  "players": [
+   {
+    "id": "mwzrxhctiswkvt",
+    "name": "Nino"
+   },
+   {
+    "id": "mwzrxhct03nj1a",
+    "name": "Spieler2"
+   },
+   {
+    "id": "mwzrxhctb7i3ki",
+    "name": "Spieler3"
+   },
+   {
+    "id": "mwzrxhctma7fyz",
+    "name": "Spieler4"
+   },
+   {
+    "id": "mwzrxhctd9ywz2",
+    "name": "Spieler5"
+   }
+  ],
+  "challenges": {},
+  "completed": {},
+  "pentakills": []
+ }
+}

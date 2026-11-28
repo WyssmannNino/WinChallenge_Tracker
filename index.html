@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teemos Mikrowellen-Tracker · LoL Win-Challenges</title>
+  <meta name="description" content="Teemos Mikrowellen-Tracker: gemeinsame League-of-Legends-Win-Challenges aufwärmen statt inten.">
+  <meta name="theme-color" content="#0f1f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Globale SVG-Verläufe (Fortschrittsringe, Victory-Wappen) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gradHeat" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a3e635"/>
+        <stop offset=".4" stop-color="#facc15"/>
+        <stop offset=".7" stop-color="#fb923c"/>
+        <stop offset="1" stop-color="#a855f7"/>
+      </linearGradient>
+      <linearGradient id="gradGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fef08a"/>
+        <stop offset=".5" stop-color="#facc15"/>
+        <stop offset="1" stop-color="#ca8a04"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="container">
+    <!-- ===== TEEMO-MIKROWELLEN-HEADER ===== -->
+    <header class="microwave-shell">
+      <div class="microwave-window" id="microwaveWindow">
+        <a class="brand-row" href="#/dashboard" aria-label="Zur Übersicht">
+          <!-- Eigenes SVG: Pfadfinderhut + Mikrowellen (kein Riot-Asset) -->
+          <svg class="teemo-badge" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="52" r="44" fill="#1b3a22" stroke="#a3e635" stroke-width="3"/>
+            <path d="M16 42 Q22 36 16 30" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M84 42 Q78 36 84 30" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 28 C78 12, 92 14, 86 28 C82 36, 72 36, 68 28 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+            <path d="M20 56 C20 26, 80 26, 80 56 Z" fill="#4a7c3f" stroke="#142918" stroke-width="3"/>
+            <rect x="16" y="52" width="68" height="10" rx="5" fill="#8c5828" stroke="#3b220c" stroke-width="2.5"/>
+            <circle cx="38" cy="46" r="10" fill="#fde047" stroke="#5c3a18" stroke-width="3"/>
+            <circle cx="62" cy="46" r="10" fill="#fde047" stroke="#5c3a18" stroke-width="3"/>
+            <rect x="46" y="44" width="8" height="4" fill="#5c3a18"/>
+            <circle cx="35" cy="43" r="3" fill="#ffffff" opacity="0.8"/>
+            <circle cx="59" cy="43" r="3" fill="#ffffff" opacity="0.8"/>
+            <path d="M26 62 C26 82, 74 82, 74 62 Z" fill="#d6a56e" stroke="#5c3a18" stroke-width="2.5"/>
+            <path d="M42 70 Q50 77 58 70" fill="none" stroke="#3b220c" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="30" r="4" fill="#a855f7"/>
+          </svg>
+          <div class="brand-text">
+            <h1>🍄 Teemos Mikrowellen-Tracker ⚡</h1>
+            <p class="subtitle">Unsere Win-Challenges in League of Legends — Aufwärmen statt Inten!</p>
+          </div>
+        </a>
+
+        <div class="quote-ticker">
+          <span id="quoteText">„Kapitän Teemo im Dienst! Die Pilz-Mikrowelle läuft auf 800 Watt.“</span>
+          <button class="quote-btn" type="button" data-action="quote">Nächster Funkspruch 📡</button>
+        </div>
+      </div>
+
+      <div class="microwave-controls">
+        <div class="lcd-screen">
+          <div class="lcd-main" id="lcdCounter">000/000</div>
+          <div class="lcd-sub">
+            <div id="lcdLabel">ALLE CHALLENGES</div>
+            <div id="lcdPercent">0.0% GAR</div>
+            <div id="lcdWatt">800W PILZ-GRILL</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" title="Gar-Fortschritt">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="watt-row" role="group" aria-label="Mikrowellen-Leistung">
+          <button class="watt-btn" type="button" data-watt="180W AUFTAUEN">180W<br>Auftauen</button>
+          <button class="watt-btn" type="button" data-watt="450W KÖCHELN">450W<br>Köcheln</button>
+          <button class="watt-btn active" type="button" data-watt="800W PILZ-GRILL">800W<br>Pilz-Grill</button>
+          <button class="watt-btn" type="button" data-watt="1000W BANDLE-TURBO">1000W<br>Turbo</button>
+        </div>
+
+        <div class="control-actions">
+          <button class="btn-turntable" type="button" data-action="turntable">🍽️ Zufalls-Champ auf den Drehteller!</button>
+          <button class="btn-sound" type="button" id="soundToggle" data-action="sound" title="Mikrowellen-DING an/aus">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="nav" class="nav" aria-label="Hauptnavigation"></nav>
+
+    <!-- ===== INHALT (wird von app.js gezeichnet) ===== -->
+    <main id="view" class="view">
+      <noscript><p class="empty-hint">Ohne JavaScript bleibt die Mikrowelle kalt. Bitte JavaScript aktivieren.</p></noscript>
+    </main>
+
+    <footer class="footer">
+      <p>🍄 Bandle-City Pfadfinderkodex §800W: Fortschritt wird automatisch in deinem Browser gespeichert.
+        Nutzt „Backup speichern“ oder „Code kopieren“, um euren Team-Stand zu teilen!</p>
+      <p>Warnung: Bei Metall-Champions (z. B. Mordekaiser, Blitzcrank, Orianna) kann es in der Mikrowelle funken. ⚡</p>
+      <p class="legal">Fan-Projekt. Not endorsed by Riot Games. Dieses Projekt ist nicht von Riot Games unterstützt und gibt nicht
+        die Ansichten von Riot Games wieder. League of Legends und Riot Games sind Marken von Riot Games, Inc. Champion-Icons via Riot Data Dragon.</p>
+    </footer>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
