@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T21:11:42.174Z",
+ "exportedAt": "2026-11-28T21:43:36.742Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -769,6 +769,20 @@
       },
       "note": "",
       "addedAt": 1795900272169
+     },
+     {
+      "id": "mx0xsjxwm6b2d1",
+      "date": "2026-11-28",
+      "win": false,
+      "champs": {
+       "mwze5oupb27ufe": "Brand",
+       "mwze5oupvpqjvs": "Jinx",
+       "mwze5oupaeqjjh": "Udyr",
+       "mwze5oupj1p1ao": "Akshan",
+       "mwze5oupcf67l2": "Vi"
+      },
+      "note": "",
+      "addedAt": 1795902186740
      }
     ]
    },
@@ -931,6 +945,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-28T21:11:12.169Z"
+  "updatedAt": "2026-11-28T21:43:06.740Z"
  }
 }
