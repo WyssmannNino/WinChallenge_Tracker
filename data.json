@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T11:28:54.233Z",
+ "exportedAt": "2026-11-28T12:11:23.349Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -316,6 +316,34 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-28",
       "addedAt": 1795835801527
+     },
+     "Pyke": {
+      "name": "Pyke",
+      "champId": "Pyke",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795867833799
+     },
+     "Bard": {
+      "name": "Bard",
+      "champId": "Bard",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795867841068
+     },
+     "Swain": {
+      "name": "Swain",
+      "champId": "Swain",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795867849869
+     },
+     "Hwei": {
+      "name": "Hwei",
+      "champId": "Hwei",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795867856403
      }
     },
     "losses": [
@@ -552,6 +580,14 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-28",
       "addedAt": 1795822441360
+     },
+     {
+      "id": "mx0dc4cwpyty51",
+      "name": "Mel",
+      "champId": "Mel",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795867827719
      }
     ]
    },
@@ -579,6 +615,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T11:28:24.232Z"
+  "updatedAt": "2026-11-28T12:10:56.403Z"
  }
 }
