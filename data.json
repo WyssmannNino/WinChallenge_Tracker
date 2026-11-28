@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T16:05:43.477Z",
+ "exportedAt": "2026-11-28T18:12:42.950Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -627,7 +627,22 @@
     ]
    },
    "first-roll": {
-    "rounds": []
+    "rounds": [
+     {
+      "id": "mx0q9c7onnsi3d",
+      "date": "2026-11-28",
+      "win": false,
+      "champs": {
+       "mwze5oupb27ufe": "Thresh",
+       "mwze5oupvpqjvs": "Karma",
+       "mwze5oupaeqjjh": "Ziggs",
+       "mwze5oupj1p1ao": "Urgot",
+       "mwze5oupcf67l2": "Fizz"
+      },
+      "note": "",
+      "addedAt": 1795889532948
+     }
+    ]
    },
    "every-lane": {
     "cells": {
@@ -779,6 +794,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T16:05:13.476Z"
+  "updatedAt": "2026-11-28T18:12:12.948Z"
  }
 }
