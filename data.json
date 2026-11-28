@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T21:43:36.742Z",
+ "exportedAt": "2026-11-28T22:04:02.361Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -451,6 +451,24 @@
       "addedAt": 1795900272169,
       "source": "first-roll",
       "roundId": "mx0wnindzct5lp"
+     },
+     "Quinn": {
+      "name": "Quinn",
+      "champId": "Quinn",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795903412357,
+      "source": "first-roll",
+      "roundId": "mx0yitmt4zzftk"
+     },
+     "Syndra": {
+      "name": "Syndra",
+      "champId": "Syndra",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795903412357,
+      "source": "first-roll",
+      "roundId": "mx0yitmt4zzftk"
      }
     },
     "losses": [
@@ -783,6 +801,20 @@
       },
       "note": "",
       "addedAt": 1795902186740
+     },
+     {
+      "id": "mx0yitmt4zzftk",
+      "date": "2026-11-28",
+      "win": true,
+      "champs": {
+       "mwze5oupb27ufe": "Ryze",
+       "mwze5oupvpqjvs": "Quinn",
+       "mwze5oupaeqjjh": "Syndra",
+       "mwze5oupj1p1ao": "Smolder",
+       "mwze5oupcf67l2": "Gangplank"
+      },
+      "note": "",
+      "addedAt": 1795903412357
      }
     ]
    },
@@ -945,6 +977,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-28T21:43:06.740Z"
+  "updatedAt": "2026-11-28T22:03:32.357Z"
  }
 }
