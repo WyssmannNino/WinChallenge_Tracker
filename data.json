@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T21:11:04.506Z",
+ "exportedAt": "2026-11-28T21:11:42.174Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -415,6 +415,42 @@
       "addedAt": 1795898645779,
       "source": "first-roll",
       "roundId": "mx0vonpvhu32t6"
+     },
+     "Gangplank": {
+      "name": "Gangplank",
+      "champId": "Gangplank",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-28",
+      "addedAt": 1795900272169,
+      "source": "first-roll",
+      "roundId": "mx0wnindzct5lp"
+     },
+     "Galio": {
+      "name": "Galio",
+      "champId": "Galio",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-28",
+      "addedAt": 1795900272169,
+      "source": "first-roll",
+      "roundId": "mx0wnindzct5lp"
+     },
+     "Illaoi": {
+      "name": "Illaoi",
+      "champId": "Illaoi",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795900272169,
+      "source": "first-roll",
+      "roundId": "mx0wnindzct5lp"
+     },
+     "Warwick": {
+      "name": "Warwick",
+      "champId": "Warwick",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-28",
+      "addedAt": 1795900272169,
+      "source": "first-roll",
+      "roundId": "mx0wnindzct5lp"
      }
     },
     "losses": [
@@ -719,6 +755,20 @@
       },
       "note": "",
       "addedAt": 1795898645779
+     },
+     {
+      "id": "mx0wnindzct5lp",
+      "date": "2026-11-28",
+      "win": true,
+      "champs": {
+       "mwze5oupb27ufe": "Gangplank",
+       "mwze5oupvpqjvs": "Galio",
+       "mwze5oupaeqjjh": "Skarner",
+       "mwze5oupj1p1ao": "Illaoi",
+       "mwze5oupcf67l2": "Warwick"
+      },
+      "note": "",
+      "addedAt": 1795900272169
      }
     ]
    },
@@ -881,6 +931,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-28T21:10:34.505Z"
+  "updatedAt": "2026-11-28T21:11:12.169Z"
  }
 }
