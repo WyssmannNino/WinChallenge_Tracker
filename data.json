@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T20:02:06.418Z",
+ "exportedAt": "2026-11-28T20:22:07.559Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -379,6 +379,24 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-28",
       "addedAt": 1795869187254
+     },
+     "Amumu": {
+      "name": "Amumu",
+      "champId": "Amumu",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-28",
+      "addedAt": 1795897297557,
+      "source": "first-roll",
+      "roundId": "mx0uvrf9ohv6tm"
+     },
+     "Ekko": {
+      "name": "Ekko",
+      "champId": "Ekko",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-28",
+      "addedAt": 1795897297557,
+      "source": "first-roll",
+      "roundId": "mx0uvrf9ohv6tm"
      }
     },
     "losses": [
@@ -655,6 +673,20 @@
       },
       "note": "",
       "addedAt": 1795896114837
+     },
+     {
+      "id": "mx0uvrf9ohv6tm",
+      "date": "2026-11-28",
+      "win": true,
+      "champs": {
+       "mwze5oupb27ufe": "Gwen",
+       "mwze5oupvpqjvs": "Miss Fortune",
+       "mwze5oupaeqjjh": "Amumu",
+       "mwze5oupj1p1ao": "Ekko",
+       "mwze5oupcf67l2": "Camille"
+      },
+      "note": "",
+      "addedAt": 1795897297557
      }
     ]
    },
@@ -808,6 +840,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T20:01:54.837Z"
+  "updatedAt": "2026-11-28T20:21:37.557Z"
  }
 }
