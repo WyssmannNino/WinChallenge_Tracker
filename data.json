@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T19:29:17.401Z",
+ "exportedAt": "2026-11-28T20:02:06.418Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -641,6 +641,20 @@
       },
       "note": "",
       "addedAt": 1795889532948
+     },
+     {
+      "id": "mx0u6etx2k0sbx",
+      "date": "2026-11-28",
+      "win": false,
+      "champs": {
+       "mwze5oupb27ufe": "Rek'Sai",
+       "mwze5oupvpqjvs": "Singed",
+       "mwze5oupaeqjjh": "Tahm Kench",
+       "mwze5oupj1p1ao": "Ambessa",
+       "mwze5oupcf67l2": "Ashe"
+      },
+      "note": "",
+      "addedAt": 1795896114837
      }
     ]
    },
@@ -794,6 +808,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T19:28:47.399Z"
+  "updatedAt": "2026-11-28T20:01:54.837Z"
  }
 }
