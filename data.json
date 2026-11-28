@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T14:27:31.004Z",
+ "exportedAt": "2026-11-28T14:54:19.599Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -680,6 +680,31 @@
       "champ": "Pantheon",
       "date": "2026-11-28",
       "addedAt": 1795876049318
+     },
+     "mwze5oupb27ufe|mid": {
+      "champ": "Viktor",
+      "date": "2026-11-28",
+      "addedAt": 1795877636750
+     },
+     "mwze5oupvpqjvs|adc": {
+      "champ": "Syndra",
+      "date": "2026-11-28",
+      "addedAt": 1795877641676
+     },
+     "mwze5oupaeqjjh|support": {
+      "champ": "Senna",
+      "date": "2026-11-28",
+      "addedAt": 1795877645584
+     },
+     "mwze5oupj1p1ao|top": {
+      "champ": "Tahm Kench",
+      "date": "2026-11-28",
+      "addedAt": 1795877650202
+     },
+     "mwze5oupcf67l2|jungle": {
+      "champ": "Pantheon",
+      "date": "2026-11-28",
+      "addedAt": 1795877656750
      }
     },
     "losses": []
@@ -703,6 +728,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T14:27:29.318Z"
+  "updatedAt": "2026-11-28T14:54:16.750Z"
  }
 }
