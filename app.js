@@ -275,7 +275,7 @@ const ADMIN = new URLSearchParams(location.search).has("admin");
 const READONLY = !ADMIN;
 
 /** Welche Zusatz-Seiten auf der öffentlichen Website sichtbar sind. */
-const PUBLIC_VIEWS = { pentas: true, stats: false, log: false };
+const PUBLIC_VIEWS = { pentas: true, players: true, stats: false, log: false };
 
 /** Wie lange nach der letzten Änderung automatisch veröffentlicht wird (ms). */
 const PUBLISH_DELAY = 30000;
@@ -1134,44 +1134,109 @@ function renderPublicCollection(def, root) {
     const key = won.get(c.id);
     const e = key ? d.entries[key] : null;
     tiles.push({ avatar: c.id, name: c.name, won: !!e, count: e ? 1 + (repeatCount[c.id] || 0) : 0,
-                 tip: e ? `aufgewärmt${tipFor(e) ? ` (${tipFor(e)})` : ""}${repeatCount[c.id] ? `, ${1 + repeatCount[c.id]}× gewonnen` : ""}` : "noch tiefgefroren" });
+                 tip: e ? `🔥 aufgewärmt${tipFor(e) ? ` (${tipFor(e)})` : ""}${repeatCount[c.id] ? ` · ${1 + repeatCount[c.id]}× gewonnen` : ""}` : "❄️ noch tiefgefroren" });
   }
   const mapped = new Set(won.values());
-  for (const [key, e] of Object.entries(d.entries)) if (!mapped.has(key)) tiles.push({ avatar: e.name, name: e.name, won: true, tip: "aufgewärmt" });
+  for (const [key, e] of Object.entries(d.entries)) if (!mapped.has(key)) tiles.push({ avatar: e.name, name: e.name, won: true, tip: "🔥 aufgewärmt" });
   const st = stagesOf(def);
 
+  // Vollbild-Stil: "Champion-Wand", Icon-Grösse wird an den Bildschirm angepasst (fitWall)
   root.innerHTML = `
-    ${viewHead(def, { compact: true })}
-    <section class="panel">
-      <div class="compact-progress">
-        ${ringHtml(st.value, st.target, 76)}
-        <div class="compact-info">
-          <div class="big-count"><span>${String(st.value).padStart(2, "0")}</span>/${st.target} GAR
-            <span class="muted small">· ${stageText(st)}</span></div>
-          ${barHtml(st.value, st.target)}
-          ${milestoneTrackHtml(def, st, { compact: true })}
+    <section class="panel champ-wall" id="champWall">
+      <div class="wall-bar">
+        <div class="wall-title">
+          ${ringHtml(st.value, st.target, 64)}
+          <div class="wall-head">
+            <h1 class="wall-h1">${esc(def.title)} <span class="badge ${state.completed[def.id] ? "badge-done" : ""}">${state.completed[def.id] ? STATUS.done : STATUS.progress}</span></h1>
+            <div class="wall-sub"><b class="wall-count">${String(st.value).padStart(2, "0")}</b>/${st.target} GAR · ${stageText(st, "Champions")}</div>
+            ${milestoneTrackHtml(def, st, { compact: true })}
+          </div>
         </div>
-        <div class="filter-group" role="group" aria-label="Filter">
-          ${[["all", `Alle (${tiles.length})`], ["won", `🍄 Aufgewärmt (${p.value})`], ["open", "❄️ Tiefgefroren"]].map(([v, l]) =>
-            `<button class="pill-btn ${filter === v ? "active" : ""}" data-filter="${v}">${l}</button>`).join("")}
+        <div class="wall-actions">
+          <div class="filter-group" role="group" aria-label="Filter">
+            ${[["all", `Alle (${tiles.length})`], ["won", `🍄 Aufgewärmt (${p.value})`], ["open", "❄️ Tiefgefroren"]].map(([v, l]) =>
+              `<button class="pill-btn ${filter === v ? "active" : ""}" data-filter="${v}">${l}</button>`).join("")}
+          </div>
+          <button class="btn btn-sm wall-fs" type="button" data-fs>⛶ Vollbild</button>
         </div>
       </div>
       ${DD.status === "loading" ? ddStatusHtml() : ""}
-      <div class="mini-grid" id="miniGrid">${tiles.map(miniTile).join("")}</div>
-      <p class="mini-legend"><span class="lg lg-won"></span> aufgewärmt <span class="lg lg-open"></span> tiefgefroren · Maus drüber (oder antippen) = Name</p>
+      <div class="wall-grid" id="wallGrid">${tiles.map(t => `
+        <div class="wall-tile ${t.won ? "won" : "open"}" title="${esc(t.name)} – ${esc(t.tip)}" data-name="${esc(t.name)}" data-tip="${esc(t.tip)}">
+          <span class="wall-img">${champAvatar(t.avatar)}${t.count > 1 ? `<span class="mini-count">${t.count}×</span>` : ""}</span>
+          <span class="wall-name">${esc(t.name)}</span>
+        </div>`).join("")}</div>
+      <p class="mini-legend"><span class="lg lg-won"></span> aufgewärmt <span class="lg lg-open"></span> tiefgefroren · Maus drüber oder antippen = Details</p>
     </section>`;
 
+  const wall = $("#champWall", root);
   const apply = () => {
     const f = ui.filter[def.id] || "all";
-    $$(".mini-tile", root).forEach(t => { t.hidden = f !== "all" && (f === "won") !== t.classList.contains("won"); });
+    $$(".wall-tile", root).forEach(t => { t.hidden = f !== "all" && (f === "won") !== t.classList.contains("won"); });
+    fitWall();
   };
   $$("[data-filter]", root).forEach(b => b.addEventListener("click", () => {
     ui.filter[def.id] = b.dataset.filter;
     $$("[data-filter]", root).forEach(x => x.classList.toggle("active", x === b));
     apply();
   }));
+  // Antippen (Handy) zeigt Name + Details
+  $("#wallGrid", root).addEventListener("click", e => {
+    const t = e.target.closest(".wall-tile");
+    if (t) toast(`${t.dataset.name}: ${t.dataset.tip}`, t.classList.contains("won") ? "shroom" : "info");
+  });
+  // Echtes Vollbild (Fullscreen-API), Fallback für Geräte ohne (z. B. iPhone): Overlay
+  $("[data-fs]", root).addEventListener("click", () => {
+    const active = document.fullscreenElement === wall || wall.classList.contains("pseudo-fs");
+    if (active) {
+      if (document.fullscreenElement) document.exitFullscreen();
+      wall.classList.remove("pseudo-fs");
+    } else if (wall.requestFullscreen) {
+      wall.requestFullscreen().catch(() => wall.classList.add("pseudo-fs"));
+    } else {
+      wall.classList.add("pseudo-fs");
+    }
+    setTimeout(fitWall, 60);
+  });
   apply();
+  requestAnimationFrame(fitWall);
 }
+
+/** Berechnet die grösstmögliche Icon-Grösse, bei der alle sichtbaren Champions auf den Bildschirm passen. */
+function fitWall() {
+  const wall = $("#champWall");
+  const grid = $("#wallGrid");
+  if (!wall || !grid) return;
+  const fs = document.fullscreenElement === wall || wall.classList.contains("pseudo-fs");
+  const btn = $("[data-fs]", wall);
+  if (btn) btn.textContent = fs ? "✕ Vollbild beenden" : "⛶ Vollbild";
+  const n = $$(".wall-tile:not([hidden])", grid).length;
+  if (!n) return;
+  const gap = 6;
+  const W = grid.clientWidth;
+  const top = fs ? grid.getBoundingClientRect().top : grid.getBoundingClientRect().top + window.scrollY;
+  const legend = 30;
+  const H = Math.max(200, window.innerHeight - top - legend - (fs ? 10 : 16));
+  // Grösste passende Kachel suchen – einmal ohne, einmal mit Namen darunter
+  const fit = withNames => {
+    for (let size = 240; size >= 30; size--) {
+      const nameH = withNames ? Math.round(Math.min(15, Math.max(10, size * 0.14))) + 6 : 0;
+      const cols = Math.max(1, Math.floor((W + gap) / (size + gap)));
+      if (Math.ceil(n / cols) * (size + nameH + gap) - gap <= H) return { size, cols };
+    }
+    return { size: 30, cols: Math.max(1, Math.floor((W + gap) / (30 + gap))) };
+  };
+  const plain = fit(false);
+  const named = fit(true);
+  // Namen nur, wenn die Icons dadurch höchstens ~12 % kleiner werden und gross genug sind
+  const names = named.size >= 60 && (named.size >= plain.size * 0.88 || named.size >= 90);
+  const { size: best, cols: bestCols } = names ? named : plain;
+  grid.style.setProperty("--tile", `${best}px`);
+  grid.style.gridTemplateColumns = `repeat(${bestCols}, var(--tile))`;
+  grid.classList.toggle("with-names", names);
+}
+window.addEventListener("resize", () => { clearTimeout(fitWall.t); fitWall.t = setTimeout(fitWall, 80); });
+document.addEventListener("fullscreenchange", () => setTimeout(fitWall, 60));
 
 function renderPublicCounter(def, root) {
   const d = dataOf(def);
@@ -1741,7 +1806,7 @@ function renderPentas(root) {
   const board = state.players.map(p => ({ p, n: perPlayer[p.id] || 0 })).sort((a, b) => b.n - a.n || a.p.name.localeCompare(b.p.name, "de"));
   const maxN = Math.max(1, ...board.map(x => x.n));
   if (!state.players.some(p => p.id === ui.profile)) ui.profile = state.players[0]?.id || "";
-  const showPlayers = !READONLY || PUBLIC_VIEWS.stats;   // Spieler-Statistik öffentlich nur, wenn freigegeben
+  const showPlayers = !READONLY || PUBLIC_VIEWS.players;   // Spieler-Statistik öffentlich nur, wenn freigegeben
   const prof = ui.profile && showPlayers ? playerSummary(ui.profile) : null;
   const medal = i => ["🥇", "🥈", "🥉"][i] || `${i + 1}.`;
 
@@ -2823,7 +2888,7 @@ function renderNav(route) {
     { href: "#/dashboard", label: "🏠 Übersicht", active: route.view === "dashboard" },
     ...CHALLENGES.map(d => ({ href: `#/c/${d.id}`, label: `${state.completed[d.id] ? "👑" : "🍄"} ${d.title}`, active: route.view === "c" && route.id === d.id, done: !!state.completed[d.id] })),
     { href: "#/champs", label: "📊 Champion-Statistik", active: route.view === "champs", view: "champs" },
-    { href: "#/pentas", label: READONLY ? "👑 Pentakills" : "👑 Pentakills & Spieler", active: route.view === "pentas", view: "pentas" },
+    { href: "#/pentas", label: READONLY && !PUBLIC_VIEWS.players ? "👑 Pentakills" : "👑 Pentakills & Spieler", active: route.view === "pentas", view: "pentas" },
     { href: "#/log", label: "📜 Verlauf", active: route.view === "log", view: "log" },
     { href: "#/settings", label: "🎖️ Spieler & Daten", active: route.view === "settings", view: "settings" },
   ].filter(i => !i.view || viewAllowed(i.view));
@@ -2859,6 +2924,7 @@ function render() {
 
   document.body.classList.toggle("is-readonly", READONLY);
   document.body.classList.toggle("slim-header", READONLY && route.view !== "dashboard");
+  document.body.classList.toggle("wall-mode", READONLY && !!def && def.type === "collection");
   if (def) (READONLY && TYPES[def.type].renderPublic ? TYPES[def.type].renderPublic : TYPES[def.type].render)(def, root);
   else if (route.view === "log") renderLog(root);
   else if (route.view === "champs") renderChampStats(root);
