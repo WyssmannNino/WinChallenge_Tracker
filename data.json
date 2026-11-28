@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T18:39:33.236Z",
+ "exportedAt": "2026-11-28T18:40:05.369Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -641,16 +641,6 @@
       },
       "note": "",
       "addedAt": 1795889532948
-     },
-     {
-      "id": "mx0r7upuuiq3pq",
-      "date": "2026-11-28",
-      "win": true,
-      "champs": {
-       "mwze5oupb27ufe": "Ahri"
-      },
-      "note": "",
-      "addedAt": 1795891143234
      }
     ]
    },
@@ -804,6 +794,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T18:39:03.234Z"
+  "updatedAt": "2026-11-28T18:39:34.777Z"
  }
 }
