@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T13:48:39.631Z",
+ "exportedAt": "2026-11-28T14:27:31.004Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -655,6 +655,31 @@
       "champ": "Pantheon",
       "date": "2026-11-28",
       "addedAt": 1795873689630
+     },
+     "mwze5oupb27ufe|jungle": {
+      "champ": "Bel'Veth",
+      "date": "2026-11-28",
+      "addedAt": 1795876021865
+     },
+     "mwze5oupvpqjvs|mid": {
+      "champ": "Akali",
+      "date": "2026-11-28",
+      "addedAt": 1795876033823
+     },
+     "mwze5oupaeqjjh|adc": {
+      "champ": "Jhin",
+      "date": "2026-11-28",
+      "addedAt": 1795876039437
+     },
+     "mwze5oupj1p1ao|support": {
+      "champ": "Brand",
+      "date": "2026-11-28",
+      "addedAt": 1795876045174
+     },
+     "mwze5oupcf67l2|top": {
+      "champ": "Pantheon",
+      "date": "2026-11-28",
+      "addedAt": 1795876049318
      }
     },
     "losses": []
@@ -678,6 +703,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T13:48:09.630Z"
+  "updatedAt": "2026-11-28T14:27:29.318Z"
  }
 }
