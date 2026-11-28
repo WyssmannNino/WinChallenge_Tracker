@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T12:39:26.726Z",
+ "exportedAt": "2026-11-28T13:48:39.631Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -630,7 +630,33 @@
     "rounds": []
    },
    "every-lane": {
-    "cells": {},
+    "cells": {
+     "mwze5oupb27ufe|top": {
+      "champ": "Zaahen",
+      "date": "2026-11-28",
+      "addedAt": 1795873669075
+     },
+     "mwze5oupvpqjvs|jungle": {
+      "champ": "Evelynn",
+      "date": "2026-11-28",
+      "addedAt": 1795873675218
+     },
+     "mwze5oupaeqjjh|mid": {
+      "champ": "Lissandra",
+      "date": "2026-11-28",
+      "addedAt": 1795873679886
+     },
+     "mwze5oupj1p1ao|adc": {
+      "champ": "Tristana",
+      "date": "2026-11-28",
+      "addedAt": 1795873685156
+     },
+     "mwze5oupcf67l2|support": {
+      "champ": "Pantheon",
+      "date": "2026-11-28",
+      "addedAt": 1795873689630
+     }
+    },
     "losses": []
    },
    "deadlock": {
@@ -652,6 +678,6 @@
     "addedAt": 1795825784411
    }
   ],
-  "updatedAt": "2026-11-28T12:38:56.724Z"
+  "updatedAt": "2026-11-28T13:48:09.630Z"
  }
 }
