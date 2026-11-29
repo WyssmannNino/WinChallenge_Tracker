@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T02:20:27.593Z",
+ "exportedAt": "2026-11-29T02:49:07.847Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -858,6 +858,38 @@
       "player": "mwze5oupaeqjjh",
       "date": "2026-11-29",
       "addedAt": 1795916126516
+     },
+     {
+      "id": "mx18oof00qyefl",
+      "name": "Tahm Kench",
+      "champId": "TahmKench",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795920481692
+     },
+     {
+      "id": "mx18oy8tl026r6",
+      "name": "Jhin",
+      "champId": "Jhin",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795920494429
+     },
+     {
+      "id": "mx18p8cjlf2avq",
+      "name": "Kai'Sa",
+      "champId": "Kaisa",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795920507523
+     },
+     {
+      "id": "mx18pgb80k8em6",
+      "name": "Yunara",
+      "champId": "Yunara",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795920517844
      }
     ],
     "repeats": [
@@ -1186,6 +1218,6 @@
     "champ": "Diana"
    }
   ],
-  "updatedAt": "2026-11-29T02:20:16.548Z"
+  "updatedAt": "2026-11-29T02:48:37.844Z"
  }
 }
