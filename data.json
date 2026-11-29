@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T03:09:05.286Z",
+ "exportedAt": "2026-11-29T12:27:52.280Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -581,6 +581,34 @@
       "player": "mwze5oupaeqjjh",
       "date": "2026-11-29",
       "addedAt": 1795921704935
+     },
+     "Kaisa": {
+      "name": "Kai'Sa",
+      "champId": "Kaisa",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795955205091
+     },
+     "Yone": {
+      "name": "Yone",
+      "champId": "Yone",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795955210147
+     },
+     "Briar": {
+      "name": "Briar",
+      "champId": "Briar",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795955227829
+     },
+     "Kennen": {
+      "name": "Kennen",
+      "champId": "Kennen",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795955242279
      }
     },
     "losses": [
@@ -937,6 +965,14 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-29",
       "addedAt": 1795921715284
+     },
+     {
+      "id": "mx1td5siczco0b",
+      "name": "Lee Sin",
+      "champId": "LeeSin",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795955216273
      }
     ]
    },
@@ -1225,32 +1261,32 @@
    },
    {
     "id": "mx0wmpl4xgnj6x",
-    "addedAt": 1795900234504,
     "player": "mwze5oupb27ufe",
-    "mode": "ARAM",
+    "champ": "Gangplank",
     "date": "2026-11-28",
+    "mode": "ARAM",
     "note": "Nacheme insane tilt",
-    "champ": "Gangplank"
+    "addedAt": 1795900234504
    },
    {
     "id": "mx16f3z5e714rq",
-    "addedAt": 1795916676065,
     "player": "mwze5oupcf67l2",
-    "mode": "ARAM",
+    "champ": "Olaf",
     "date": "2026-11-29",
+    "mode": "ARAM",
     "note": "",
-    "champ": "Olaf"
+    "addedAt": 1795916676065
    },
    {
     "id": "mx1744p5b2ixdp",
-    "addedAt": 1795917843401,
     "player": "mwze5oupb27ufe",
-    "mode": "ARAM",
+    "champ": "Diana",
     "date": "2026-11-29",
+    "mode": "ARAM",
     "note": "",
-    "champ": "Diana"
+    "addedAt": 1795917843401
    }
   ],
-  "updatedAt": "2026-11-29T03:08:35.284Z"
+  "updatedAt": "2026-11-29T12:27:22.279Z"
  }
 }
