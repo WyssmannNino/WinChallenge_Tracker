@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T00:10:59.843Z",
+ "exportedAt": "2026-11-29T00:37:14.129Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -695,6 +695,46 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-28",
       "addedAt": 1795832805070
+     },
+     {
+      "id": "mx13ypl4jiae07",
+      "name": "Tryndamere",
+      "champId": "Tryndamere",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795912551688
+     },
+     {
+      "id": "mx13yvgfyh6w8x",
+      "name": "Volibear",
+      "champId": "Volibear",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795912559295
+     },
+     {
+      "id": "mx13yzaw5vkqq8",
+      "name": "Heimerdinger",
+      "champId": "Heimerdinger",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795912564280
+     },
+     {
+      "id": "mx13za0jt7630m",
+      "name": "Sejuani",
+      "champId": "Sejuani",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795912578163
+     },
+     {
+      "id": "mx13zu1qgqyuhi",
+      "name": "Aatrox",
+      "champId": "Aatrox",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795912604126
      }
     ],
     "repeats": [
@@ -1005,6 +1045,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-29T00:10:29.842Z"
+  "updatedAt": "2026-11-29T00:36:44.126Z"
  }
 }
