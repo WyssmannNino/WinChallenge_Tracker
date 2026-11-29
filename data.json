@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T12:27:52.280Z",
+ "exportedAt": "2026-11-29T12:49:49.811Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -609,6 +609,41 @@
       "player": "mwze5oupcf67l2",
       "date": "2026-11-29",
       "addedAt": 1795955242279
+     },
+     "Zed": {
+      "name": "Zed",
+      "champId": "Zed",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795956554046
+     },
+     "Sion": {
+      "name": "Sion",
+      "champId": "Sion",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795956560289
+     },
+     "Lissandra": {
+      "name": "Lissandra",
+      "champId": "Lissandra",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795956567991
+     },
+     "Khazix": {
+      "name": "Kha'Zix",
+      "champId": "Khazix",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795956575480
+     },
+     "Xerath": {
+      "name": "Xerath",
+      "champId": "Xerath",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795956588778
      }
     },
     "losses": [
@@ -1287,6 +1322,6 @@
     "addedAt": 1795917843401
    }
   ],
-  "updatedAt": "2026-11-29T12:27:22.279Z"
+  "updatedAt": "2026-11-29T12:49:48.778Z"
  }
 }
