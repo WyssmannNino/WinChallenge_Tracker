@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T02:04:39.174Z",
+ "exportedAt": "2026-11-29T02:20:27.593Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -532,6 +532,34 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-29",
       "addedAt": 1795917876741
+     },
+     "Katarina": {
+      "name": "Katarina",
+      "champId": "Katarina",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795918761254
+     },
+     "AurelionSol": {
+      "name": "Aurelion Sol",
+      "champId": "AurelionSol",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795918767259
+     },
+     "Malphite": {
+      "name": "Malphite",
+      "champId": "Malphite",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795918791047
+     },
+     "TwistedFate": {
+      "name": "Twisted Fate",
+      "champId": "TwistedFate",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795918816548
      }
     },
     "losses": [
@@ -1158,6 +1186,6 @@
     "champ": "Diana"
    }
   ],
-  "updatedAt": "2026-11-29T02:04:36.741Z"
+  "updatedAt": "2026-11-29T02:20:16.548Z"
  }
 }
