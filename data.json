@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T13:27:23.378Z",
+ "exportedAt": "2026-11-29T13:48:17.567Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -672,6 +672,20 @@
       "player": "mwze5oupcf67l2",
       "date": "2026-11-29",
       "addedAt": 1795957528783
+     },
+     "Nunu": {
+      "name": "Nunu & Willump",
+      "champId": "Nunu",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795960038984
+     },
+     "Nilah": {
+      "name": "Nilah",
+      "champId": "Nilah",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795960044980
      }
     },
     "losses": [
@@ -1076,6 +1090,30 @@
       "player": "mwze5oupaeqjjh",
       "date": "2026-11-29",
       "addedAt": 1795955216273
+     },
+     {
+      "id": "mx1w8usc3c9pxm",
+      "name": "Zed",
+      "champId": "Zed",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795960054236
+     },
+     {
+      "id": "mx1w9150ze86mi",
+      "name": "Mel",
+      "champId": "Mel",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795960062468
+     },
+     {
+      "id": "mx1w952m5zoymu",
+      "name": "Quinn",
+      "champId": "Quinn",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795960067566
      }
     ]
    },
@@ -1408,6 +1446,6 @@
     "champ": "Hecarim"
    }
   ],
-  "updatedAt": "2026-11-29T13:26:53.377Z"
+  "updatedAt": "2026-11-29T13:47:47.566Z"
  }
 }
