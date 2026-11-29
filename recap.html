@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saisonalbum · Win-Challenge-Recap</title>
+  <meta name="description" content="Saison-Rückblick für eure League-of-Legends-Win-Challenges: Backup laden, Album ansehen.">
+  <meta name="theme-color" content="#2340C8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='6' fill='%232340C8'/%3E%3Crect x='16' y='14' width='32' height='36' rx='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='30' r='8' fill='%23FFCF33'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;800;900&display=swap">
+  <style>
+    /* =====================================================================
+       Saisonalbum – Recap für den Win-Challenge-Tracker
+       Eigenständige Seite: Backup (JSON) laden → Rückblick im Stil eines
+       Sticker-Sammelalbums. Kein Build-Step, keine Daten verlassen den Browser.
+       ===================================================================== */
+    :root {
+      --cobalt: #2340C8;
+      --cobalt-deep: #172C93;
+      --page: #EEF1F8;
+      --sticker: #FFFFFF;
+      --ink: #0F1B3D;
+      --ink-soft: #4A5677;
+      --line: #C8D0E4;
+      --yellow: #FFCF33;
+      --tomato: #E5432F;
+      --win: #2340C8;
+      --loss: #E5432F;
+      --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+      --text: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --radius-sticker: 7px;
+      --foil: conic-gradient(from 210deg, #ffd6f5, #c9f2ff, #fff5b8, #c8ffd9, #e0d1ff, #ffd6f5);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 17px/1.6 var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; margin: 0; letter-spacing: .01em; }
+    p { margin: 0; }
+    a { color: var(--cobalt); }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+
+    /* ---------- Albumdeckel (Hero) ---------- */
+    .cover {
+      background: var(--cobalt);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      padding: 3.2rem 0 3.6rem;
+    }
+    /* Gestanzte Sticker-Perforation am unteren Rand des Deckels */
+    .cover::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 14px;
+      background: radial-gradient(circle at 10px 14px, var(--page) 7px, transparent 7.5px) 0 0 / 20px 14px repeat-x;
+    }
+    .cover-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; }
+    .cover-title { font-size: clamp(4rem, 11vw, 9.5rem); font-weight: 900; line-height: .84; text-transform: none; }
+    .cover-title span { display: block; color: var(--yellow); }
+    .cover-lead { margin-top: 1.3rem; max-width: 34ch; font-size: 1.1rem; color: #DCE3FF; }
+
+    /* Das leere Sticker-Feld = Ablage für das Backup */
+    .slot {
+      position: relative;
+      background: var(--cobalt-deep);
+      border: 3px dashed rgba(255, 255, 255, .55);
+      border-radius: 14px;
+      padding: 2rem 1.6rem 1.6rem;
+      text-align: center;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .slot.drag { border-color: var(--yellow); background: #1D35AE; transform: rotate(-1deg) scale(1.01); }
+    .slot-number { position: absolute; top: .7rem; left: .9rem; font: 800 1.2rem var(--display); color: rgba(255, 255, 255, .45); }
+    .slot h2 { font-size: 2.3rem; }
+    .slot p { margin-top: .5rem; color: #C9D3FF; }
+    .slot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.3rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .65rem 1.15rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-yellow:hover { background: #FFDB66; }
+    .btn-line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .6); }
+    .btn-line:hover { background: rgba(255, 255, 255, .1); }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: #223163; }
+    .btn-plain { background: var(--sticker); color: var(--ink); border-color: var(--line); }
+    .btn-plain:hover { border-color: var(--ink-soft); }
+    .slot-error { margin-top: 1rem; background: var(--tomato); color: #fff; border-radius: 8px; padding: .6rem .8rem; font-weight: 700; text-align: left; }
+    .code-area { margin-top: 1rem; text-align: left; }
+    .code-area textarea {
+      width: 100%; min-height: 96px; resize: vertical;
+      border-radius: 8px; border: 2px solid rgba(255, 255, 255, .5);
+      background: rgba(0, 0, 0, .18); color: #fff; padding: .6rem; font: 13px/1.4 ui-monospace, Consolas, monospace;
+    }
+    .privacy { margin-top: 1rem; font-size: .88rem; color: #AFBDF7; }
+
+    /* Geladen: Deckel zeigt Saison-Titel */
+    .cover-grid:has(> .slot[hidden]) { grid-template-columns: 1fr; }
+    .cover-loaded .cover-count { margin-top: 1.6rem; display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+    .cover-count b { font: 900 clamp(4.5rem, 10vw, 8rem)/.85 var(--display); color: var(--yellow); }
+    .cover-count span { font-size: 1.15rem; color: #DCE3FF; max-width: 18ch; line-height: 1.3; }
+    .roster { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+    .roster span { background: rgba(255, 255, 255, .13); border-radius: 999px; padding: .25rem .8rem; font-weight: 700; }
+
+    /* ---------- Werkzeugleiste ---------- */
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0 .2rem; }
+    .toolbar label { font-weight: 700; display: flex; align-items: center; gap: .6rem; }
+    .toolbar select {
+      font: inherit; font-weight: 700; color: var(--ink); background: var(--sticker);
+      border: 2px solid var(--line); border-radius: 999px; padding: .45rem 1rem;
+    }
+    .toolbar .btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .source { color: var(--ink-soft); font-size: .92rem; }
+
+    /* ---------- Albumseiten ---------- */
+    .page { padding: 3.2rem 0 1rem; }
+    .page-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .page-head h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+    .page-head p { color: var(--ink-soft); max-width: 52ch; }
+
+    /* Zahlen der Saison: Sticker auf der Seite */
+    .numbers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+    .num {
+      background: var(--sticker);
+      border-radius: var(--radius-sticker);
+      padding: 1rem 1rem .9rem;
+      box-shadow: 0 1px 0 var(--line), 0 6px 14px -10px rgba(15, 27, 61, .35);
+    }
+    .num b { display: block; font: 900 clamp(2.6rem, 5vw, 3.6rem)/1 var(--display); }
+    .num span { color: var(--ink-soft); font-size: .95rem; }
+    .num.win b { color: var(--win); }
+    .num.loss b { color: var(--loss); }
+    .num.foil { background: var(--foil); }
+
+    /* Challenges */
+    .challenges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .ch { background: var(--sticker); border-radius: 12px; padding: 1.2rem 1.3rem 1.1rem; border: 2px solid transparent; }
+    .ch.done { border-color: var(--yellow); }
+    .ch-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .ch h3 { font-size: 2rem; }
+    .ch-val { font: 900 2.2rem/1 var(--display); color: var(--cobalt); white-space: nowrap; }
+    .ch-val small { font-size: 1.2rem; color: var(--ink-soft); }
+    .ch-sub { color: var(--ink-soft); margin-top: .3rem; }
+    .meter { margin-top: .9rem; height: 12px; border-radius: 999px; background: var(--page); overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--cobalt); border-radius: 999px; }
+    .ch.done .meter i { background: var(--yellow); }
+    .ms { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+    .ms span { font-size: .85rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink-soft); }
+    .ms span.got { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+    .ms span.next { border-color: var(--cobalt); color: var(--cobalt); }
+
+    /* Spielerkarten (Sammelkarten-Format) */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); gap: 1.1rem; }
+    .card {
+      background: var(--sticker);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 1px 0 var(--line), 0 10px 22px -16px rgba(15, 27, 61, .45);
+    }
+    .card-head { background: var(--cobalt); color: #fff; padding: .9rem 1rem .8rem; position: relative; }
+    .card-head h3 { font-size: 2.1rem; overflow-wrap: anywhere; }
+    .card-no { position: absolute; top: .55rem; right: .8rem; font: 800 1rem var(--display); color: rgba(255, 255, 255, .55); }
+    .award { display: inline-block; margin-top: .45rem; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: .82rem; border-radius: 5px; padding: .08rem .45rem; margin-right: .25rem; }
+    .card-body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+    .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+    .card-stats b { display: block; font: 900 1.9rem/1 var(--display); }
+    .card-stats span { font-size: .8rem; color: var(--ink-soft); }
+    .card-stats .w b { color: var(--win); }
+    .card-stats .l b { color: var(--loss); }
+    .card-line { display: flex; align-items: center; gap: .6rem; font-size: .92rem; }
+    .card-line .ico { width: 40px; height: 40px; border-radius: 6px; flex: none; }
+    .card-line small { display: block; color: var(--ink-soft); font-size: .78rem; }
+    .lanes { display: flex; gap: .3rem; }
+    .lanes span { flex: 1; text-align: center; font: 800 .95rem/1.9 var(--display); border-radius: 5px; background: var(--page); color: var(--ink-soft); }
+    .lanes span.on { background: var(--cobalt); color: #fff; }
+    .card-pentas { margin-top: auto; border-radius: 8px; padding: .4rem .6rem; background: var(--foil); font-weight: 700; font-size: .9rem; }
+
+    /* Champion-Album: Sticker und leere Felder */
+    .album-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .chip { border: 2px solid var(--line); background: var(--sticker); color: var(--ink); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .7rem; }
+    .st { position: relative; border-radius: var(--radius-sticker); padding: .35rem .35rem .45rem; text-align: center; min-width: 0; }
+    .st-no { position: absolute; top: .3rem; left: .45rem; font: 800 .82rem var(--display); color: var(--ink-soft); z-index: 1; }
+    .st .ico { width: 100%; aspect-ratio: 1; border-radius: 5px; display: block; }
+    /* Platzhalterfarbe, solange ein Icon noch lädt */
+    img.ico { background: #DCE2F2; }
+    .st-name { display: block; margin-top: .3rem; font-size: .76rem; font-weight: 700; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .st.have { background: var(--sticker); box-shadow: 0 1px 0 var(--line), 0 5px 10px -8px rgba(15, 27, 61, .5); }
+    .st.have .st-no { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+    .st.miss { border: 2px dashed var(--line); }
+    .st.miss .ico { opacity: 0; }
+    .st.miss .st-name { color: var(--ink-soft); font-weight: 400; }
+    .st-count { position: absolute; right: .3rem; top: .3rem; background: var(--yellow); color: var(--ink); font: 800 .8rem/1.3 var(--display); padding: 0 .3rem; border-radius: 4px; z-index: 1; }
+    /* Pentakill-Champion: Glitzer-Sticker */
+    .st.have.shiny { background: var(--foil); }
+    .st.have.shiny::after {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .7) 47%, transparent 62%);
+      background-size: 250% 100%; background-position: 120% 0;
+      transition: background-position .9s ease;
+    }
+    .st.have.shiny:hover::after { background-position: -40% 0; }
+
+    /* Rekorde & Champions */
+    .records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .rec { background: var(--sticker); border-radius: 12px; padding: 1.1rem 1.2rem; }
+    .rec h3 { font-size: 1.55rem; margin-bottom: .7rem; }
+    .rec ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+    .rec li { display: grid; grid-template-columns: 22px 36px 1fr auto; align-items: center; gap: .55rem; }
+    .rec li .pos { font: 800 1.15rem var(--display); color: var(--ink-soft); }
+    .rec li .ico { width: 36px; height: 36px; border-radius: 6px; }
+    .rec li b { font-size: .95rem; display: block; line-height: 1.2; }
+    .rec li small { color: var(--ink-soft); font-size: .8rem; }
+    .rec li .val { font: 900 1.4rem var(--display); }
+    .rec-empty { color: var(--ink-soft); }
+    .facts { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .fact { border-top: 4px solid var(--ink); padding-top: .6rem; }
+    .fact b { font: 900 2.2rem/1 var(--display); display: block; }
+    .fact span { color: var(--ink-soft); font-size: .92rem; }
+
+    /* Verlauf (Diagramm) */
+    .chart-box { background: var(--sticker); border-radius: 12px; padding: 1.2rem 1.2rem .8rem; }
+    .chart-legend { display: flex; gap: 1.2rem; font-size: .9rem; color: var(--ink-soft); margin-bottom: .6rem; }
+    .chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+    #chart svg { width: 100%; height: auto; display: block; }
+    #chart text { font: 12px var(--text); fill: var(--ink-soft); }
+
+    /* Pentakills */
+    .pentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .penta {
+      background: var(--foil);
+      border-radius: 14px;
+      padding: 1rem;
+      display: grid; grid-template-columns: 64px 1fr; gap: .8rem; align-items: center;
+      box-shadow: 0 10px 20px -16px rgba(15, 27, 61, .6);
+    }
+    .penta .ico { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; }
+    .penta b { font: 900 1.6rem/1 var(--display); display: block; }
+    .penta span { font-size: .9rem; color: var(--ink-soft); }
+    .empty { background: var(--sticker); border-radius: 12px; padding: 1.4rem; color: var(--ink-soft); }
+
+    .foot { padding: 3rem 0 3.5rem; color: var(--ink-soft); font-size: .88rem; }
+
+    /* Fallback-Icon (Initialen) */
+    .ico.fallback { display: grid; place-items: center; background: var(--cobalt); color: #fff; font: 800 1rem var(--display); }
+
+    /* Nur ein Moment Bewegung: Sticker "klebt" beim Laden ein */
+    @keyframes stickIn { from { transform: translateY(-8px) rotate(-3deg) scale(1.04); opacity: 0; } }
+    .cover-loaded .cover-count b { animation: stickIn .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+
+    @media (max-width: 960px) {
+      .cover-grid { grid-template-columns: 1fr; }
+      .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .records { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .wrap { width: min(1180px, 100% - 1.6rem); }
+      .cover { padding: 2.2rem 0 2.8rem; }
+      .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .challenges { grid-template-columns: 1fr; }
+      .album { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: .4rem; }
+      .st { padding: .25rem .25rem .3rem; }
+      .st-no { font-size: .7rem; top: .2rem; left: .3rem; }
+      .st-name { font-size: .62rem; }
+      .cover-grid { gap: 1.4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    /* Drucken / als PDF speichern */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .toolbar, .slot, .album-tools, .no-print { display: none !important; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.5rem 0; }
+      .page { padding-top: 1.4rem; break-inside: avoid-page; }
+      .card, .ch, .rec, .num, .penta, .st { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .album { grid-template-columns: repeat(10, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover" id="cover">
+    <div class="wrap cover-grid">
+      <div id="coverText">
+        <h1 class="cover-title">Saison&shy;album <span>2026</span></h1>
+        <p class="cover-lead">Euer Rückblick auf alle Win-Challenges: Zahlen, Spielerkarten, das Champion-Album und jeder Pentakill.</p>
+      </div>
+      <div class="slot" id="slot">
+        <span class="slot-number" aria-hidden="true">#1</span>
+        <h2>Backup hier einkleben</h2>
+        <p>Zieh die Backup-Datei (.json) aus „Backup speichern“ auf dieses Feld oder wähle sie aus.</p>
+        <div class="slot-actions">
+          <button class="btn btn-yellow" type="button" id="pickBtn">Datei auswählen</button>
+          <button class="btn btn-line" type="button" id="codeBtn">Team-Code einfügen</button>
+          <button class="btn btn-line" type="button" id="liveBtn" hidden>Aktuellen Stand laden</button>
+        </div>
+        <div class="code-area" id="codeArea" hidden>
+          <textarea id="codeInput" placeholder="Team-Code hier einfügen" aria-label="Team-Code"></textarea>
+          <div class="slot-actions"><button class="btn btn-yellow" type="button" id="codeLoad">Team-Code laden</button></div>
+        </div>
+        <p class="slot-error" id="slotError" role="alert" hidden></p>
+        <p class="privacy">Die Datei bleibt auf deinem Gerät. Nichts wird hochgeladen.</p>
+        <input type="file" id="fileInput" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main id="recap" hidden>
+    <div class="wrap toolbar">
+      <label>Zeitraum
+        <select id="period">
+          <option value="all">Ganze Saison</option>
+          <option value="30">Letzte 30 Tage</option>
+          <option value="7">Letzte 7 Tage</option>
+          <option value="year">Dieses Jahr</option>
+        </select>
+      </label>
+      <span class="source" id="source"></span>
+      <div class="btns">
+        <button class="btn btn-plain" type="button" id="againBtn">Anderes Backup laden</button>
+        <button class="btn btn-ink" type="button" onclick="window.print()">Als PDF speichern</button>
+      </div>
+    </div>
+
+    <section class="page wrap" aria-labelledby="h-numbers">
+      <div class="page-head"><h2 id="h-numbers">Die Saison in Zahlen</h2><p id="numbersNote"></p></div>
+      <div class="numbers" id="numbers"></div>
+    </section>
+
+    <section class="page wrap" aria-labelledby="h-ch">
+      <div class="page-head"><h2 id="h-ch">Challenges</h2><p>Stand der ganzen Saison, unabhängig vom gewählten Zeitraum.</p></div>
+      <div class="challenges" id="challenges"></div>
+    </section>
+
+    <section class="page wrap" aria-labelledby="h-cards">
+      <div class="page-head"><h2 id="h-cards">Spielerkarten</h2><p>Gezählt werden Games, bei denen der Spieler mit Champion eingetragen ist.</p></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="page wrap" aria-labelledby="h-album">
+      <div class="page-head"><h2 id="h-album">Das Champion-Album</h2><p id="albumNote"></p></div>
+      <div class="album-tools" role="group" aria-label="Album filtern">
+        <button class="chip" type="button" data-album="all" aria-pressed="true">Alle Felder</button>
+        <button class="chip" type="button" data-album="have" aria-pressed="false">Eingeklebt</button>
+        <button class="chip" type="button" data-album="miss" aria-pressed="false">Fehlen noch</button>
+      </div>
+      <div class="album" id="album"></div>
+    </section>
+
+    <section class="page wrap" aria-labelledby="h-rec">
+      <div class="page-head"><h2 id="h-rec">Rekorde</h2></div>
+      <div class="records" id="records"></div>
+      <div class="facts" id="facts"></div>
+    </section>
+
+    <section class="page wrap" aria-labelledby="h-chart">
+      <div class="page-head"><h2 id="h-chart">Verlauf</h2><p id="chartNote"></p></div>
+      <div class="chart-box">
+        <div class="chart-legend"><span><i style="background:var(--win)"></i>Wins</span><span><i style="background:var(--loss)"></i>Losses</span></div>
+        <div id="chart"></div>
+      </div>
+    </section>
+
+    <section class="page wrap" aria-labelledby="h-penta">
+      <div class="page-head"><h2 id="h-penta">Pentakills</h2><p id="pentaNote"></p></div>
+      <div class="pentas" id="pentas"></div>
+    </section>
+
+    <footer class="foot wrap">
+      Fan-Projekt, nicht von Riot Games unterstützt. League of Legends ist eine Marke von Riot Games, Inc. Champion-Icons via Riot Data Dragon.
+    </footer>
+  </main>
+
+  <script>
+  'use strict';
+  /* =======================================================================
+     Recap-Logik
+     Liest das Backup-Format des Trackers: { app, exportedAt, state } oder
+     direkt den state. Challenges werden über ihre ID erkannt; unbekannte
+     Challenges anhand ihrer Datenform (rounds / entries / cells).
+     ======================================================================= */
+
+  /** Bekannte Challenges aus dem Tracker (Titel, Typ, Ziele). */
+  const KNOWN = {
+    "fifty-champions": { title: "50 Champions", type: "collection", goal: 50, milestones: [75, 100, 125, 150, "all"] },
+    "first-roll":      { title: "First Roll", type: "counter", goal: 10, milestones: [15, 20, 30, 50] },
+    "every-lane":      { title: "Every Lane", type: "matrix", columns: ["top", "jungle", "mid", "adc", "support"] },
+    "deadlock":        { title: "Deadlock", type: "counter", goal: 3, milestones: [5, 10, 20] },
+  };
+  const LANES = { top: "T", jungle: "J", mid: "M", adc: "A", support: "S" };
+  const LANE_NAMES = { top: "Top", jungle: "Jungle", mid: "Mid", adc: "ADC", support: "Support" };
+
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+  const fmtDate = iso => { if (!iso) return "–"; const [y, m, d] = iso.split("-"); return `${+d}.${+m}.${y}`; };
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  /* ---------- Champion-Daten (Data Dragon) ---------- */
+  const DD = { version: null, list: [], byNorm: new Map() };
+  async function loadChampions() {
+    try {
+      const versions = await (await fetch("https://ddragon.leagueoflegends.com/api/versions.json")).json();
+      const v = versions[0];
+      const data = await (await fetch(`https://ddragon.leagueoflegends.com/cdn/${v}/data/de_DE/champion.json`)).json();
+      DD.version = v;
+      DD.list = Object.values(data.data).map(c => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, "de"));
+      DD.list.forEach((c, i) => { c.no = i + 1; DD.byNorm.set(norm(c.id), c); DD.byNorm.set(norm(c.name), c); });
+    } catch (e) {
+      console.info("Data Dragon nicht erreichbar – Initialen statt Icons.", e.message);
+    }
+  }
+  const findChamp = t => (t ? DD.byNorm.get(norm(t)) || null : null);
+  /** Kanonischer Schlüssel + Anzeigename für einen Champion (auch Freitext). */
+  const champInfo = t => { const c = findChamp(t); return c ? { key: c.id, name: c.name, id: c.id } : { key: "txt:" + norm(t), name: String(t), id: null }; };
+  function icon(t, extra = "") {
+    const c = findChamp(t);
+    const label = c ? c.name : String(t || "?");
+    if (c && DD.version) return `<img class="ico ${extra}" src="https://ddragon.leagueoflegends.com/cdn/${DD.version}/img/champion/${encodeURIComponent(c.id)}.png" alt="${esc(label)}" loading="lazy">`;
+    return `<span class="ico fallback ${extra}" aria-hidden="true">${esc(label.replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 2).toUpperCase() || "?")}</span>`;
+  }
+
+  /* ---------- Backup lesen ---------- */
+  let STATE = null;
+  let SOURCE = "";
+
+  function parseBackup(raw) {
+    const s = raw && raw.state ? raw.state : raw;
+    if (!s || !Array.isArray(s.players) || typeof s.challenges !== "object") throw new Error("format");
+    return {
+      exportedAt: raw.exportedAt || s.updatedAt || null,
+      players: s.players.filter(p => p && p.id),
+      challenges: s.challenges || {},
+      completed: s.completed || {},
+      milestones: s.milestones || {},
+      pentakills: Array.isArray(s.pentakills) ? s.pentakills : [],
+    };
+  }
+
+  function showError(msg) {
+    const el = $("#slotError");
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function useData(raw, sourceLabel) {
+    try {
+      STATE = parseBackup(raw);
+    } catch {
+      showError("Diese Datei ist kein Tracker-Backup. Lade die JSON-Datei aus „Backup speichern“ oder einen Team-Code.");
+      return;
+    }
+    $("#slotError").hidden = true;
+    $("#slot").hidden = true;               // Ablagefeld nach dem Laden ausblenden
+    $("#codeArea").hidden = true;
+    SOURCE = sourceLabel;
+    renderAll();
+    $("#recap").hidden = false;
+    document.querySelector("#numbers").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  function readFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try { useData(JSON.parse(reader.result), `Backup „${file.name}“`); }
+      catch { showError("Diese Datei lässt sich nicht lesen. Erwartet wird die JSON-Datei aus „Backup speichern“."); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- Spiele zusammentragen ----------
+     game = { cid, win, date, champs: [{ player, champ }] }
+     Übernommene Einträge (source) werden übersprungen – sie sind schon in ihrer Herkunfts-Challenge gezählt. */
+  function dayOf(item) {
+    if (item.date) return item.date;
+    if (item.addedAt) { const d = new Date(item.addedAt); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+    return null;
+  }
+  function kindOf(id, data) {
+    if (KNOWN[id]) return KNOWN[id].type;
+    if (Array.isArray(data.rounds)) return "counter";
+    if (data.entries) return "collection";
+    if (data.cells) return "matrix";
+    return null;
+  }
+  function titleOf(id) { return KNOWN[id]?.title || id.replace(/[-_]/g, " ").replace(/^\w/, c => c.toUpperCase()); }
+
+  function collectGames(st) {
+    const games = [];
+    for (const [cid, d] of Object.entries(st.challenges)) {
+      if (!d || typeof d !== "object") continue;
+      const kind = kindOf(cid, d);
+      const push = (win, item, champs) => games.push({ cid, win, date: dayOf(item), add: item.addedAt || 0, champs: champs.filter(c => c.champ) });
+      if (kind === "counter") {
+        for (const r of d.rounds || []) push(!!r.win, r, Object.entries(r.champs || {}).map(([player, champ]) => ({ player, champ })));
+      } else if (kind === "collection") {
+        for (const e of Object.values(d.entries || {})) if (!e.source) push(true, e, [{ player: e.player, champ: e.champId || e.name }]);
+        for (const e of d.repeats || []) push(true, e, [{ player: e.player, champ: e.champId || e.name }]);
+        for (const e of d.losses || []) push(false, e, [{ player: e.player, champ: e.champId || e.name }]);
+      } else if (kind === "matrix") {
+        for (const [k, cell] of Object.entries(d.cells || {})) push(true, cell, [{ player: k.split("|")[0], champ: cell.champ }]);
+        for (const l of d.losses || []) push(false, l, [{ player: l.player, champ: l.champ }]);
+      }
+    }
+    return games.sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.add - b.add);
+  }
+
+  /** Zeitraum-Filter (Datum JJJJ-MM-TT). */
+  function periodRange(v) {
+    const today = new Date();
+    const iso = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+    if (v === "7" || v === "30") { const from = new Date(today); from.setDate(from.getDate() - (+v - 1)); return [iso(from), iso(today)]; }
+    if (v === "year") return [`${today.getFullYear()}-01-01`, iso(today)];
+    return [null, null];
+  }
+  const inRange = (date, [from, to]) => !from || (date && date >= from && date <= to);
+
+  /* ---------- Darstellung ---------- */
+  function renderAll() {
+    const range = periodRange($("#period").value);
+    const players = STATE.players;
+    const pname = id => players.find(p => p.id === id)?.name || "Ehem. Spieler";
+    const games = collectGames(STATE).filter(g => inRange(g.date, range));
+    const pentas = STATE.pentakills.filter(pk => inRange(dayOf(pk), range));
+    const wins = games.filter(g => g.win).length;
+    const losses = games.length - wins;
+
+    // Champion- und Spieler-Bilanzen
+    const champs = new Map();      // key → { name, id, w, l, pentas, players:Set }
+    const pstats = new Map(players.map(p => [p.id, { w: 0, l: 0, champs: new Map() }]));
+    for (const g of games) for (const { player, champ } of g.champs) {
+      const ci = champInfo(champ);
+      const c = champs.get(ci.key) || { ...ci, w: 0, l: 0, pentas: 0, players: new Set() };
+      g.win ? c.w++ : c.l++;
+      if (player) c.players.add(player);
+      champs.set(ci.key, c);
+      const ps = pstats.get(player);
+      if (ps) {
+        g.win ? ps.w++ : ps.l++;
+        const pc = ps.champs.get(ci.key) || { ...ci, w: 0, l: 0 };
+        g.win ? pc.w++ : pc.l++;
+        ps.champs.set(ci.key, pc);
+      }
+    }
+    for (const pk of pentas) {
+      const ci = champInfo(pk.champ);
+      const c = champs.get(ci.key) || { ...ci, w: 0, l: 0, pentas: 0, players: new Set() };
+      c.pentas++;
+      champs.set(ci.key, c);
+    }
+    const champList = [...champs.values()].map(c => ({ ...c, g: c.w + c.l, rate: c.w + c.l ? c.w / (c.w + c.l) : 0 }));
+
+    // --- Deckel
+    const fifty = STATE.challenges["fifty-champions"];
+    const fiftyCount = fifty ? Object.keys(fifty.entries || {}).length : 0;
+    $("#cover").classList.add("cover-loaded");
+    $("#coverText").innerHTML = `
+      <h1 class="cover-title">Saison&shy;album <span>${new Date().getFullYear()}</span></h1>
+      <div class="cover-count"><b>${wins}</b><span>${wins === 1 ? "Win" : "Wins"} ${range[0] ? "im gewählten Zeitraum" : "in dieser Saison"}</span></div>
+      <div class="roster">${players.map(p => `<span>${esc(p.name)}</span>`).join("")}</div>`;
+    $("#source").textContent = `${SOURCE}${STATE.exportedAt ? `, Stand ${new Date(STATE.exportedAt).toLocaleString("de-CH", { dateStyle: "medium", timeStyle: "short" })}` : ""}`;
+
+    // --- Zahlen
+    const uniqueChamps = champList.filter(c => c.g > 0).length;
+    $("#numbers").innerHTML = [
+      ["", games.length, "Games eingetragen"],
+      ["win", wins, "Wins"],
+      ["loss", losses, "Losses"],
+      ["", `${pct(wins, games.length)}%`, "Winrate"],
+      ["", uniqueChamps, "verschiedene Champions"],
+      ["foil", pentas.length, pentas.length === 1 ? "Pentakill" : "Pentakills"],
+    ].map(([cls, v, l]) => `<div class="num ${cls}"><b>${v}</b><span>${l}</span></div>`).join("");
+    $("#numbersNote").textContent = range[0] ? `Vom ${fmtDate(range[0])} bis ${fmtDate(range[1])}.` : "Alles, was ihr bisher eingetragen habt.";
+
+    // --- Challenges (ganze Saison)
+    $("#challenges").innerHTML = Object.entries(STATE.challenges).map(([cid, d]) => {
+      const kind = kindOf(cid, d);
+      if (!kind) return "";
+      const meta = KNOWN[cid] || {};
+      let value = 0, goal = meta.goal || 0, sub = "";
+      if (kind === "collection") { value = Object.keys(d.entries || {}).length; sub = `${(d.repeats || []).length} weitere Wins, ${(d.losses || []).length} Losses`; }
+      if (kind === "counter") { const r = d.rounds || []; value = r.filter(x => x.win).length; sub = `${r.length} Versuche, Winrate ${pct(value, r.length)}%`; }
+      if (kind === "matrix") {
+        const cols = meta.columns || [...new Set(Object.keys(d.cells || {}).map(k => k.split("|")[1]))];
+        goal = players.length * cols.length;
+        value = players.reduce((n, p) => n + cols.filter(c => d.cells?.[`${p.id}|${c}`]).length, 0);
+        sub = `${(d.losses || []).length} Losses eingetragen`;
+      }
+      const done = goal > 0 && value >= goal;
+      const stages = [goal, ...(meta.milestones || []).map(m => (m === "all" ? DD.list.length : m))].filter(n => n && n >= goal);
+      const uniq = [...new Set(stages)].sort((a, b) => a - b);
+      const next = uniq.find(n => value < n);
+      const target = next || goal || value || 1;
+      return `<article class="ch ${done ? "done" : ""}">
+        <div class="ch-top"><h3>${esc(titleOf(cid))}</h3><span class="ch-val">${value}<small>/${target}</small></span></div>
+        <p class="ch-sub">${done ? `Hauptziel geschafft${STATE.completed[cid] ? ` am ${fmtDate(STATE.completed[cid])}` : ""}. ` : ""}${esc(sub)}</p>
+        <div class="meter"><i style="width:${Math.min(100, (value / target) * 100)}%"></i></div>
+        ${uniq.length > 1 ? `<div class="ms">${uniq.map(n => `<span class="${value >= n ? "got" : n === next ? "next" : ""}">${n === DD.list.length && meta.milestones?.includes("all") ? `Alle ${n}` : n}</span>`).join("")}</div>` : ""}
+      </article>`;
+    }).join("");
+
+    // --- Spielerkarten mit Awards
+    const cardsData = players.map((p, i) => {
+      const s = pstats.get(p.id);
+      const list = [...s.champs.values()].map(c => ({ ...c, g: c.w + c.l, rate: c.w + c.l ? c.w / (c.w + c.l) : 0 }));
+      const fav = [...list].sort((a, b) => b.g - a.g || b.w - a.w)[0];
+      const best = [...list].filter(c => c.g >= 3).sort((a, b) => b.rate - a.rate || b.g - a.g)[0];
+      const lanes = Object.entries(STATE.challenges).filter(([cid, d]) => kindOf(cid, d) === "matrix")
+        .flatMap(([, d]) => Object.keys(LANES).map(l => ({ l, on: !!d.cells?.[`${p.id}|${l}`] })));
+      return { p, no: i + 1, ...s, g: s.w + s.l, rate: s.w + s.l ? s.w / (s.w + s.l) : 0, pool: list.length, fav, best, lanes,
+               pentas: pentas.filter(pk => pk.player === p.id).length, awards: [] };
+    });
+    const award = (label, pick, valid) => {
+      const cands = cardsData.filter(valid);
+      if (!cands.length) return;
+      const top = Math.max(...cands.map(pick));
+      if (top <= 0) return;
+      cands.filter(c => pick(c) === top).forEach(c => c.awards.push(label));
+    };
+    award("Meiste Wins", c => c.w, c => c.g > 0);
+    award("Beste Winrate", c => c.rate, c => c.g >= 5);
+    award("Pentakönig", c => c.pentas, () => true);
+    award("Grösster Champion-Pool", c => c.pool, c => c.g > 0);
+    award("Pechvogel", c => c.l, c => c.g > 0);
+    $("#cards").innerHTML = cardsData.map(c => `
+      <article class="card">
+        <div class="card-head">
+          <span class="card-no">#${c.no}</span>
+          <h3>${esc(c.p.name)}</h3>
+          ${c.awards.map(a => `<span class="award">${esc(a)}</span>`).join("")}
+        </div>
+        <div class="card-body">
+          <div class="card-stats">
+            <div class="w"><b>${c.w}</b><span>Wins</span></div>
+            <div class="l"><b>${c.l}</b><span>Losses</span></div>
+            <div><b>${c.g ? pct(c.w, c.g) + "%" : "–"}</b><span>Winrate</span></div>
+          </div>
+          ${c.fav ? `<div class="card-line">${icon(c.fav.id || c.fav.name)}<div>Lieblings-Champion<br><b>${esc(c.fav.name)}</b> <small>${plural(c.fav.g, "Game", "Games")}, ${c.fav.w} gewonnen</small></div></div>` : `<p class="card-line"><small>Noch keine Games mit Champion.</small></p>`}
+          ${c.best && c.best.key !== c.fav?.key ? `<div class="card-line">${icon(c.best.id || c.best.name)}<div>Bester Champion<br><b>${esc(c.best.name)}</b> <small>${pct(c.best.w, c.best.g)}% aus ${c.best.g} Games</small></div></div>` : ""}
+          ${c.lanes.length ? `<div><small style="color:var(--ink-soft)">Every Lane</small><div class="lanes">${c.lanes.map(x => `<span class="${x.on ? "on" : ""}" title="${LANE_NAMES[x.l]}${x.on ? " gewonnen" : " offen"}">${LANES[x.l]}</span>`).join("")}</div></div>` : ""}
+          ${c.pentas ? `<div class="card-pentas">${plural(c.pentas, "Pentakill", "Pentakills")}</div>` : ""}
+        </div>
+      </article>`).join("");
+
+    // --- Champion-Album
+    const won = new Map();      // championId/key → Anzahl Wins in 50 Champions
+    if (fifty) {
+      for (const e of Object.values(fifty.entries || {})) { const k = champInfo(e.champId || e.name).key; won.set(k, (won.get(k) || 0) + 1); }
+      for (const e of fifty.repeats || []) { const k = champInfo(e.champId || e.name).key; if (won.has(k)) won.set(k, won.get(k) + 1); }
+    }
+    const shiny = new Set(STATE.pentakills.map(pk => champInfo(pk.champ).key));
+    const slots = DD.list.length
+      ? DD.list.map(c => ({ key: c.id, name: c.name, no: c.no, have: won.has(c.id), count: won.get(c.id) || 0 }))
+      : [...won.entries()].map(([k, n], i) => ({ key: k, name: findChamp(k)?.name || k.replace(/^txt:/, ""), no: i + 1, have: true, count: n }));
+    for (const [k, n] of won) if (DD.list.length && !findChamp(k)) slots.push({ key: k, name: k.replace(/^txt:/, ""), no: "+", have: true, count: n });
+    $("#albumNote").textContent = fifty
+      ? `${fiftyCount} von ${DD.list.length || "?"} Champions eingeklebt. Jeder Sticker ist ein ARAM-Win, Glitzer heisst Pentakill.`
+      : "In diesem Backup gibt es keine Champion-Sammlung.";
+    $("#album").innerHTML = slots.map(s => `
+      <div class="st ${s.have ? "have" : "miss"} ${s.have && shiny.has(s.key) ? "shiny" : ""}" data-have="${s.have ? 1 : 0}" title="${esc(s.name)}${s.have ? (s.count > 1 ? `, ${s.count}× gewonnen` : ", gewonnen") : ", fehlt noch"}">
+        <span class="st-no">${s.no}</span>
+        ${s.count > 1 ? `<span class="st-count">${s.count}×</span>` : ""}
+        ${s.have ? icon(s.key) : `<span class="ico"></span>`}
+        <span class="st-name">${esc(s.name)}</span>
+      </div>`).join("");
+    applyAlbumFilter();
+
+    // --- Rekorde
+    const played = champList.filter(c => c.g > 0);
+    const lists = [
+      ["Am meisten gespielt", [...played].sort((a, b) => b.g - a.g || b.w - a.w), c => `${c.g}`, c => `${c.w} Wins, ${c.l} Losses`],
+      ["Beste Winrate", [...played].filter(c => c.g >= 3).sort((a, b) => b.rate - a.rate || b.g - a.g), c => `${pct(c.w, c.g)}%`, c => `aus ${plural(c.g, "Game", "Games")}`],
+      ["Am häufigsten verloren", [...played].filter(c => c.l > 0).sort((a, b) => b.l - a.l || a.w - b.w), c => `${c.l}`, c => `bei ${plural(c.g, "Game", "Games")}`],
+    ];
+    $("#records").innerHTML = lists.map(([title, arr, val, sub]) => `
+      <div class="rec"><h3>${title}</h3>
+        ${arr.length ? `<ol>${arr.slice(0, 5).map((c, i) => `<li><span class="pos">${i + 1}</span>${icon(c.id || c.name)}<span><b>${esc(c.name)}</b><small>${sub(c)}</small></span><span class="val">${val(c)}</span></li>`).join("")}</ol>`
+          : `<p class="rec-empty">${title === "Beste Winrate" ? "Erst ab 3 Games pro Champion." : "Noch keine Games mit Champion."}</p>`}
+      </div>`).join("");
+
+    // Serien und Fakten
+    let bestW = 0, bestL = 0, cw = 0, cl = 0;
+    for (const g of games) { if (g.win) { cw++; cl = 0; } else { cl++; cw = 0; } bestW = Math.max(bestW, cw); bestL = Math.max(bestL, cl); }
+    const perDay = new Map();
+    for (const g of games) if (g.date) perDay.set(g.date, (perDay.get(g.date) || 0) + 1);
+    const busiest = [...perDay.entries()].sort((a, b) => b[1] - a[1])[0];
+    $("#facts").innerHTML = [
+      [bestW, "Wins am Stück, die längste Serie"],
+      [bestL, "Losses am Stück, die längste Pechsträhne"],
+      [busiest ? busiest[1] : 0, busiest ? `Games am ${fmtDate(busiest[0])}, eurem aktivsten Tag` : "Games am aktivsten Tag"],
+      [perDay.size, perDay.size === 1 ? "Spieltag mit Einträgen" : "Spieltage mit Einträgen"],
+    ].map(([v, l]) => `<div class="fact"><b>${v}</b><span>${l}</span></div>`).join("");
+
+    renderChart(games, range);
+
+    // --- Pentakills
+    $("#pentaNote").textContent = pentas.length ? "Fünf auf einen Streich." : "";
+    $("#pentas").innerHTML = pentas.length
+      ? [...pentas].sort((a, b) => (dayOf(b) || "").localeCompare(dayOf(a) || "")).map(pk => `
+        <article class="penta">${icon(pk.champ)}<div><b>${esc(pname(pk.player))}</b>
+          <span>${esc(findChamp(pk.champ)?.name || pk.champ)}${pk.mode ? `, ${esc(pk.mode)}` : ""}<br>${fmtDate(dayOf(pk))}${pk.note ? `<br>„${esc(pk.note)}“` : ""}</span></div></article>`).join("")
+      : `<p class="empty">In diesem Zeitraum gab es noch keinen Pentakill.</p>`;
+  }
+
+  /* Diagramm: Wins nach oben, Losses nach unten, pro Tag oder pro Woche */
+  function renderChart(games, range) {
+    const box = $("#chart");
+    const dated = games.filter(g => g.date);
+    if (!dated.length) { box.innerHTML = `<p class="rec-empty">Noch keine Games mit Datum.</p>`; $("#chartNote").textContent = ""; return; }
+    const first = new Date(dated[0].date), last = new Date(dated[dated.length - 1].date);
+    const spanDays = Math.round((last - first) / 864e5) + 1;
+    const weekly = spanDays > 42;
+    const keyOf = d => {
+      if (!weekly) return d;
+      const x = new Date(d + "T12:00:00"); const day = (x.getDay() + 6) % 7; x.setDate(x.getDate() - day);
+      return x.toISOString().slice(0, 10);
+    };
+    const buckets = new Map();
+    // Lückenlose Achse
+    const step = weekly ? 7 : 1;
+    const start = new Date(keyOf(dated[0].date) + "T12:00:00");
+    for (let d = new Date(start); d <= last; d.setDate(d.getDate() + step)) buckets.set(d.toISOString().slice(0, 10), { w: 0, l: 0 });
+    for (const g of dated) { const b = buckets.get(keyOf(g.date)) || { w: 0, l: 0 }; g.win ? b.w++ : b.l++; buckets.set(keyOf(g.date), b); }
+    const arr = [...buckets.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const max = Math.max(1, ...arr.map(([, b]) => Math.max(b.w, b.l)));
+    const W = 1000, H = 260, pad = 28, mid = H / 2, bw = (W - pad * 2) / arr.length;
+    const bar = Math.max(2, Math.min(40, bw * .7));
+    const scale = (mid - 24) / max;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wins und Losses ${weekly ? "pro Woche" : "pro Tag"}">
+      <line x1="${pad}" x2="${W - pad}" y1="${mid}" y2="${mid}" stroke="#C8D0E4" stroke-width="2"/>`;
+    arr.forEach(([k, b], i) => {
+      const x = pad + i * bw + (bw - bar) / 2;
+      if (b.w) svg += `<rect x="${x}" y="${mid - b.w * scale}" width="${bar}" height="${b.w * scale}" rx="3" fill="#2340C8"><title>${fmtDate(k)}: ${b.w} Wins</title></rect>`;
+      if (b.l) svg += `<rect x="${x}" y="${mid + 2}" width="${bar}" height="${b.l * scale}" rx="3" fill="#E5432F"><title>${fmtDate(k)}: ${b.l} Losses</title></rect>`;
+    });
+    const labelEvery = Math.ceil(arr.length / 8);
+    arr.forEach(([k], i) => { if (i % labelEvery === 0) svg += `<text x="${pad + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle">${fmtDate(k).replace(/\.\d{4}$/, "")}</text>`; });
+    svg += `<text x="${pad}" y="14">${max} Wins</text><text x="${pad}" y="${H - 18}">${max} Losses</text></svg>`;
+    box.innerHTML = svg;
+    $("#chartNote").textContent = weekly ? "Pro Woche, Wins oben, Losses unten." : "Pro Tag, Wins oben, Losses unten.";
+  }
+
+  function applyAlbumFilter() {
+    const f = document.querySelector(".album-tools [aria-pressed='true']")?.dataset.album || "all";
+    document.querySelectorAll("#album .st").forEach(el => {
+      el.hidden = f !== "all" && (f === "have") !== (el.dataset.have === "1");
+    });
+  }
+
+  /* ---------- Bedienung ---------- */
+  const slot = $("#slot");
+  $("#pickBtn").addEventListener("click", () => $("#fileInput").click());
+  $("#fileInput").addEventListener("change", e => { readFile(e.target.files[0]); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach(t => slot.addEventListener(t, e => { e.preventDefault(); slot.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(t => slot.addEventListener(t, e => { e.preventDefault(); slot.classList.remove("drag"); }));
+  slot.addEventListener("drop", e => readFile(e.dataTransfer.files[0]));
+  // Datei überall auf der Seite fallen lassen
+  document.addEventListener("dragover", e => e.preventDefault());
+  document.addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+
+  $("#codeBtn").addEventListener("click", () => { $("#codeArea").hidden = !$("#codeArea").hidden; $("#codeInput").focus(); });
+  $("#codeLoad").addEventListener("click", () => {
+    const code = $("#codeInput").value.replace(/\s+/g, "");
+    if (!code) { showError("Füge zuerst einen Team-Code ein."); return; }
+    try { useData(JSON.parse(decodeURIComponent(escape(atob(code)))), "Team-Code"); }
+    catch { showError("Dieser Team-Code ist ungültig. Kopiere ihn nochmals vollständig aus dem Tracker."); }
+  });
+  $("#liveBtn").addEventListener("click", async () => {
+    try {
+      const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+      useData(await res.json(), "Aktueller Stand der Website");
+    } catch { showError("Der aktuelle Stand liess sich nicht laden. Lade stattdessen eine Backup-Datei."); }
+  });
+  $("#againBtn").addEventListener("click", () => {
+    $("#slot").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("#pickBtn").focus({ preventScroll: true });
+  });
+  $("#period").addEventListener("change", () => STATE && renderAll());
+  document.querySelectorAll(".album-tools .chip").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".album-tools .chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    applyAlbumFilter();
+  }));
+
+  // Liegt die Seite neben der Tracker-Website (data.json vorhanden), gibt es einen Direkt-Knopf
+  (async () => {
+    if (location.protocol === "file:") return;
+    try {
+      const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const j = await res.json();
+        if (j && (j.state || j.players)) $("#liveBtn").hidden = false;
+      }
+    } catch { /* kein data.json – nur Datei-Upload */ }
+  })();
+
+  // Champion-Liste laden; falls schon ein Backup angezeigt wird, neu zeichnen
+  loadChampions().then(() => { if (STATE) renderAll(); });
+  </script>
+</body>
+</html>
