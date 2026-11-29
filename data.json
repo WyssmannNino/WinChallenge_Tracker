@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T12:49:49.811Z",
+ "exportedAt": "2026-11-29T13:06:22.018Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -644,6 +644,34 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-29",
       "addedAt": 1795956588778
+     },
+     "Hecarim": {
+      "name": "Hecarim",
+      "champId": "Hecarim",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795957509996
+     },
+     "Vex": {
+      "name": "Vex",
+      "champId": "Vex",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795957516910
+     },
+     "Ahri": {
+      "name": "Ahri",
+      "champId": "Ahri",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795957521549
+     },
+     "Shyvana": {
+      "name": "Shyvana",
+      "champId": "Shyvana",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795957528783
      }
     },
     "losses": [
@@ -1320,8 +1348,26 @@
     "mode": "ARAM",
     "note": "",
     "addedAt": 1795917843401
+   },
+   {
+    "id": "mx1uqzt51hnff0",
+    "addedAt": 1795957541321,
+    "player": "mwze5oupj1p1ao",
+    "mode": "ARAM",
+    "date": "2026-11-29",
+    "note": "",
+    "champ": "Hecarim"
+   },
+   {
+    "id": "mx1ur829smyhkq",
+    "addedAt": 1795957552017,
+    "player": "mwze5oupj1p1ao",
+    "mode": "ARAM",
+    "date": "2026-11-29",
+    "note": "",
+    "champ": "Hecarim"
    }
   ],
-  "updatedAt": "2026-11-29T12:49:48.778Z"
+  "updatedAt": "2026-11-29T13:05:52.017Z"
  }
 }
