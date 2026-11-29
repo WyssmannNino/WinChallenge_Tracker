@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T00:59:42.780Z",
+ "exportedAt": "2026-11-29T01:35:56.519Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -770,6 +770,38 @@
       "player": "mwze5oupaeqjjh",
       "date": "2026-11-29",
       "addedAt": 1795912604126
+     },
+     {
+      "id": "mx162js04fx3u6",
+      "name": "Viktor",
+      "champId": "Viktor",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795916090016
+     },
+     {
+      "id": "mx162p4s36vbpq",
+      "name": "Olaf",
+      "champId": "Olaf",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795916096956
+     },
+     {
+      "id": "mx162v9qv9uekr",
+      "name": "Nilah",
+      "champId": "Nilah",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795916104910
+     },
+     {
+      "id": "mx163bxxqy71k7",
+      "name": "Lillia",
+      "champId": "Lillia",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795916126516
      }
     ],
     "repeats": [
@@ -1080,6 +1112,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-29T00:59:12.778Z"
+  "updatedAt": "2026-11-29T01:35:26.518Z"
  }
 }
