@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T14:37:23.963Z",
+ "exportedAt": "2026-11-29T14:59:24.058Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -721,6 +721,41 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-29",
       "addedAt": 1795961647633
+     },
+     "Rell": {
+      "name": "Rell",
+      "champId": "Rell",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795964306642
+     },
+     "Yasuo": {
+      "name": "Yasuo",
+      "champId": "Yasuo",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795964311896
+     },
+     "KogMaw": {
+      "name": "Kog'Maw",
+      "champId": "KogMaw",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795964317413
+     },
+     "Zeri": {
+      "name": "Zeri",
+      "champId": "Zeri",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795964322054
+     },
+     "Udyr": {
+      "name": "Udyr",
+      "champId": "Udyr",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795964334056
      }
     },
     "losses": [
@@ -1462,7 +1497,8 @@
   },
   "milestones": {
    "fifty-champions": {
-    "75": "2026-11-29"
+    "75": "2026-11-29",
+    "100": "2026-11-29"
    }
   },
   "pentakills": [
@@ -1521,6 +1557,6 @@
     "champ": "Hecarim"
    }
   ],
-  "updatedAt": "2026-11-29T14:36:53.962Z"
+  "updatedAt": "2026-11-29T14:58:54.056Z"
  }
 }
