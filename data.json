@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-28T23:43:56.844Z",
+ "exportedAt": "2026-11-29T00:10:59.843Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -829,6 +829,20 @@
       },
       "note": "",
       "addedAt": 1795909406841
+     },
+     {
+      "id": "mx1323bmzcslly",
+      "date": "2026-11-29",
+      "win": false,
+      "champs": {
+       "mwze5oupb27ufe": "Master Yi",
+       "mwze5oupvpqjvs": "Udyr",
+       "mwze5oupaeqjjh": "Ziggs",
+       "mwze5oupj1p1ao": "Miss Fortune",
+       "mwze5oupcf67l2": "Anivia"
+      },
+      "note": "",
+      "addedAt": 1795911029842
      }
     ]
    },
@@ -991,6 +1005,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-28T23:43:26.842Z"
+  "updatedAt": "2026-11-29T00:10:29.842Z"
  }
 }
