@@ -3,336 +3,399 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saisonalbum · Win-Challenge-Recap</title>
-  <meta name="description" content="Saison-Rückblick für eure League-of-Legends-Win-Challenges: Backup laden, Album ansehen.">
-  <meta name="theme-color" content="#2340C8">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='6' fill='%232340C8'/%3E%3Crect x='16' y='14' width='32' height='36' rx='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='30' r='8' fill='%23FFCF33'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;800;900&display=swap">
+  <title>Saison-Rückblick · Teemos Mikrowellen-Tracker</title>
+  <meta name="description" content="Saison-Rückblick für eure League-of-Legends-Win-Challenges: Backup auf den Drehteller legen, Rückblick ansehen.">
+  <meta name="theme-color" content="#0f1f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍄%3C/text%3E%3C/svg%3E">
   <style>
     /* =====================================================================
-       Saisonalbum – Recap für den Win-Challenge-Tracker
-       Eigenständige Seite: Backup (JSON) laden → Rückblick im Stil eines
-       Sticker-Sammelalbums. Kein Build-Step, keine Daten verlassen den Browser.
+       Saison-Rückblick – Recap für Teemos Mikrowellen-Tracker
+       Eigenständige Seite: Backup (JSON) laden → Rückblick der Saison.
+       Kein Build-Step, keine Daten verlassen den Browser.
        ===================================================================== */
     :root {
-      --cobalt: #2340C8;
-      --cobalt-deep: #172C93;
-      --page: #EEF1F8;
-      --sticker: #FFFFFF;
-      --ink: #0F1B3D;
-      --ink-soft: #4A5677;
-      --line: #C8D0E4;
-      --yellow: #FFCF33;
-      --tomato: #E5432F;
-      --win: #2340C8;
-      --loss: #E5432F;
-      --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-      --text: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --radius-sticker: 7px;
-      --foil: conic-gradient(from 210deg, #ffd6f5, #c9f2ff, #fff5b8, #c8ffd9, #e0d1ff, #ffd6f5);
+      --bg-forest: #0f1f14;
+      --bg-moss: #182f1e;
+      --bg-deep: #102015;
+      --border-soft: #35583c;
+      --lime: #a3e635;
+      --shroom: #a855f7;
+      --shroom-glow: rgba(168, 85, 247, .45);
+      --gold: #facc15;
+      --leather: #8c5828;
+      --heat: #fb923c;
+      --lcd-bg: #081409;
+      --lcd: #39ff14;
+      --lcd-soft: #86efac;
+      --text-main: #ecfdf5;
+      --text-muted: #a7c4b0;
+      --text-dim: #6f8f78;
+      --ice: #93c5fd;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Courier New", Courier, monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font: 400 17px/1.6 var(--text);
+      font: 400 16px/1.55 var(--font);
+      color: var(--text-main);
+      background-color: var(--bg-forest);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, .12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(163, 230, 53, .1) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(251, 146, 60, .08) 0%, transparent 50%);
+      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; margin: 0; letter-spacing: .01em; }
+    h1, h2, h3 { margin: 0; line-height: 1.15; }
     p { margin: 0; }
-    a { color: var(--cobalt); }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+    a { color: var(--lime); }
+    button, select { font: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+    .muted { color: var(--text-muted); }
 
-    .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
-
-    /* ---------- Albumdeckel (Hero) ---------- */
-    .cover {
-      background: var(--cobalt);
-      color: #fff;
+    /* ---------- Die grosse Mikrowelle (Kopf) ---------- */
+    .cover { padding: 1.6rem 0 .6rem; }
+    .oven {
+      background: linear-gradient(145deg, #27442d, #192e1e);
+      border: 5px solid var(--leather);
+      border-radius: 26px;
+      padding: 1.4rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .12);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.4rem;
+    }
+    .window {
       position: relative;
       overflow: hidden;
-      padding: 3.2rem 0 3.6rem;
+      border-radius: 18px;
+      border: 4px solid #3c5d2d;
+      background: radial-gradient(circle at center, #142b1a 0%, #09140c 100%);
+      box-shadow: inset 0 0 34px rgba(0, 0, 0, .85);
+      padding: 1.6rem 1.8rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+      min-height: 300px;
     }
-    /* Gestanzte Sticker-Perforation am unteren Rand des Deckels */
-    .cover::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -1px;
-      height: 14px;
-      background: radial-gradient(circle at 10px 14px, var(--page) 7px, transparent 7.5px) 0 0 / 20px 14px repeat-x;
+    .window::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(163, 230, 53, .09) 1px, transparent 1px);
+      background-size: 8px 8px;
     }
-    .cover-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; }
-    .cover-title { font-size: clamp(4rem, 11vw, 9.5rem); font-weight: 900; line-height: .84; text-transform: none; }
-    .cover-title span { display: block; color: var(--yellow); }
-    .cover-lead { margin-top: 1.3rem; max-width: 34ch; font-size: 1.1rem; color: #DCE3FF; }
+    .window > * { position: relative; }
+    .cover-loaded .window { border-color: var(--heat); box-shadow: inset 0 0 50px rgba(251, 146, 60, .45), 0 0 26px rgba(251, 146, 60, .25); }
+    .brand { display: flex; align-items: center; gap: 1.1rem; }
+    .badge { width: 96px; height: 96px; flex: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5)); }
+    .cover-title { font-size: clamp(2.2rem, 5.2vw, 4rem); font-weight: 900; color: var(--gold); text-shadow: 0 3px 10px rgba(0, 0, 0, .6); letter-spacing: -.01em; }
+    .cover-title small { display: block; font-size: .42em; color: var(--lime); font-weight: 800; letter-spacing: .02em; margin-top: .3rem; }
+    .cover-lead { color: var(--text-muted); max-width: 46ch; }
+    .roster { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .roster span { background: rgba(168, 85, 247, .18); border: 1px solid var(--shroom); color: #f3e8ff; border-radius: 999px; padding: .2rem .8rem; font-weight: 700; font-size: .9rem; }
+    .quote { background: rgba(10, 24, 14, .78); border-left: 4px solid var(--shroom); border-radius: 8px; padding: .6rem .9rem; color: #e9d5ff; font-size: .92rem; }
 
-    /* Das leere Sticker-Feld = Ablage für das Backup */
-    .slot {
-      position: relative;
-      background: var(--cobalt-deep);
-      border: 3px dashed rgba(255, 255, 255, .55);
-      border-radius: 14px;
-      padding: 2rem 1.6rem 1.6rem;
-      text-align: center;
-      transition: border-color .2s, background .2s, transform .2s;
+    .controls {
+      background: #17241a;
+      border: 2px solid #355039;
+      border-radius: 18px;
+      padding: 1.1rem;
+      display: flex; flex-direction: column; gap: .9rem; justify-content: center;
     }
-    .slot.drag { border-color: var(--yellow); background: #1D35AE; transform: rotate(-1deg) scale(1.01); }
-    .slot-number { position: absolute; top: .7rem; left: .9rem; font: 800 1.2rem var(--display); color: rgba(255, 255, 255, .45); }
-    .slot h2 { font-size: 2.3rem; }
-    .slot p { margin-top: .5rem; color: #C9D3FF; }
-    .slot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.3rem; }
+    /* LCD mit Saison-Bilanz */
+    .lcd {
+      background: var(--lcd-bg);
+      border: 3px solid #2b3d2f;
+      border-radius: 12px;
+      padding: .9rem 1.1rem;
+      font-family: var(--mono);
+      color: var(--lcd);
+      text-shadow: 0 0 9px rgba(57, 255, 20, .6);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, .9);
+    }
+    .lcd-big { font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 700; letter-spacing: 3px; line-height: 1; }
+    .lcd-big small { font-size: .32em; letter-spacing: 2px; margin-left: .4rem; }
+    .lcd-row { display: flex; justify-content: space-between; gap: .8rem; margin-top: .5rem; color: var(--lcd-soft); font-size: .9rem; text-transform: uppercase; }
+    .heat { background: #0d1a10; border-radius: 999px; height: 14px; overflow: hidden; border: 1px solid #34523a; }
+    .heat i { display: block; height: 100%; background: linear-gradient(90deg, var(--lime), var(--gold), var(--heat), var(--shroom)); transition: width 1.2s var(--ease); }
+    .rank { text-align: center; font-weight: 800; color: var(--gold); }
+    .rank small { display: block; font-size: .74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+    .ding { text-align: center; font-family: var(--mono); color: var(--lcd); letter-spacing: 4px; font-weight: 700; text-shadow: 0 0 9px rgba(57, 255, 20, .6); }
+    .controls .ding { font-size: .82rem; letter-spacing: 1.5px; white-space: nowrap; }
+
+    /* Drehteller = Ablage für das Backup */
+    .slot { text-align: center; display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+    .plate {
+      width: 168px; height: 168px; border-radius: 50%;
+      border: 5px dashed var(--lime);
+      background: radial-gradient(circle, rgba(251, 146, 60, .22), rgba(16, 32, 20, .9));
+      display: grid; place-items: center; font-size: 3.4rem;
+      box-shadow: 0 0 26px rgba(163, 230, 53, .22);
+      transition: transform .25s var(--ease), box-shadow .2s, border-color .2s;
+    }
+    .slot.drag .plate { border-color: var(--heat); box-shadow: 0 0 34px rgba(251, 146, 60, .55); animation: spin 1.2s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .slot h2 { font-size: 1.35rem; color: var(--lime); }
+    .slot p { color: var(--text-muted); font-size: .92rem; max-width: 34ch; }
+    .slot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
     .btn {
-      display: inline-flex; align-items: center; gap: .45rem;
-      padding: .65rem 1.15rem;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform .12s, background .15s;
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: #233c29; border: 1px solid #44694c; color: var(--text-main);
+      border-radius: 9px; padding: .55rem .95rem; font-weight: 700; font-size: .9rem;
+      cursor: pointer; transition: .2s;
     }
-    .btn:active { transform: translateY(1px); }
-    .btn-yellow { background: var(--yellow); color: var(--ink); }
-    .btn-yellow:hover { background: #FFDB66; }
-    .btn-line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .6); }
-    .btn-line:hover { background: rgba(255, 255, 255, .1); }
-    .btn-ink { background: var(--ink); color: #fff; }
-    .btn-ink:hover { background: #223163; }
-    .btn-plain { background: var(--sticker); color: var(--ink); border-color: var(--line); }
-    .btn-plain:hover { border-color: var(--ink-soft); }
-    .slot-error { margin-top: 1rem; background: var(--tomato); color: #fff; border-radius: 8px; padding: .6rem .8rem; font-weight: 700; text-align: left; }
-    .code-area { margin-top: 1rem; text-align: left; }
-    .code-area textarea {
-      width: 100%; min-height: 96px; resize: vertical;
-      border-radius: 8px; border: 2px solid rgba(255, 255, 255, .5);
-      background: rgba(0, 0, 0, .18); color: #fff; padding: .6rem; font: 13px/1.4 ui-monospace, Consolas, monospace;
-    }
-    .privacy { margin-top: 1rem; font-size: .88rem; color: #AFBDF7; }
-
-    /* Geladen: Deckel zeigt Saison-Titel */
-    .cover-grid:has(> .slot[hidden]) { grid-template-columns: 1fr; }
-    .cover-loaded .cover-count { margin-top: 1.6rem; display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
-    .cover-count b { font: 900 clamp(4.5rem, 10vw, 8rem)/.85 var(--display); color: var(--yellow); }
-    .cover-count span { font-size: 1.15rem; color: #DCE3FF; max-width: 18ch; line-height: 1.3; }
-    .roster { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
-    .roster span { background: rgba(255, 255, 255, .13); border-radius: 999px; padding: .25rem .8rem; font-weight: 700; }
+    .btn:hover { background: #2f5237; border-color: var(--gold); }
+    .btn-lime { background: linear-gradient(135deg, var(--lime), #65a30d); color: #0f1f14; border: 0; box-shadow: 0 4px 12px rgba(163, 230, 53, .3); }
+    .btn-lime:hover { background: linear-gradient(135deg, #bef264, #65a30d); transform: translateY(-1px); }
+    .slot-error { background: rgba(239, 68, 68, .15); border: 1px solid #ef4444; color: #fecaca; border-radius: 9px; padding: .55rem .8rem; font-weight: 700; font-size: .9rem; }
+    .code-area { width: 100%; }
+    .code-area textarea { width: 100%; min-height: 88px; resize: vertical; background: var(--lcd-bg); color: var(--lcd); border: 2px solid #2b3d2f; border-radius: 9px; padding: .6rem; font: 12px/1.4 var(--mono); }
+    .code-area textarea:focus { outline: none; border-color: var(--lime); }
+    .privacy { font-size: .8rem !important; color: var(--text-dim) !important; }
 
     /* ---------- Werkzeugleiste ---------- */
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0 .2rem; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem;
+      padding: .7rem .9rem; margin-top: 1rem;
+      background: rgba(15, 31, 20, .9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft); border-radius: 14px;
+    }
     .toolbar label { font-weight: 700; display: flex; align-items: center; gap: .6rem; }
-    .toolbar select {
-      font: inherit; font-weight: 700; color: var(--ink); background: var(--sticker);
-      border: 2px solid var(--line); border-radius: 999px; padding: .45rem 1rem;
-    }
-    .toolbar .btns { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .source { color: var(--ink-soft); font-size: .92rem; }
+    .toolbar select { background: var(--bg-deep); color: var(--text-main); border: 2px solid #385c3f; border-radius: 10px; padding: .4rem .7rem; color-scheme: dark; }
+    .toolbar .btns { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .source { font-family: var(--mono); font-size: .82rem; color: var(--lcd-soft); }
 
-    /* ---------- Albumseiten ---------- */
-    .page { padding: 3.2rem 0 1rem; }
-    .page-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
-    .page-head h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
-    .page-head p { color: var(--ink-soft); max-width: 52ch; }
+    /* ---------- Abschnitte ---------- */
+    .page { padding: 2.6rem 0 .4rem; }
+    .page-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .page-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; color: var(--gold); text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+    .page-head p { color: var(--text-muted); max-width: 56ch; }
+    .panel { background: var(--bg-moss); border: 1px solid var(--border-soft); border-radius: 16px; }
 
-    /* Zahlen der Saison: Sticker auf der Seite */
-    .numbers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
-    .num {
-      background: var(--sticker);
-      border-radius: var(--radius-sticker);
-      padding: 1rem 1rem .9rem;
-      box-shadow: 0 1px 0 var(--line), 0 6px 14px -10px rgba(15, 27, 61, .35);
-    }
-    .num b { display: block; font: 900 clamp(2.6rem, 5vw, 3.6rem)/1 var(--display); }
-    .num span { color: var(--ink-soft); font-size: .95rem; }
-    .num.win b { color: var(--win); }
-    .num.loss b { color: var(--loss); }
-    .num.foil { background: var(--foil); }
+    /* Zahlen der Saison: LCD-Kacheln */
+    .numbers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; }
+    .num { background: var(--lcd-bg); border: 3px solid #2b3d2f; border-radius: 12px; padding: .8rem .9rem; box-shadow: inset 0 0 12px rgba(0, 0, 0, .9); }
+    .num b { display: block; font: 700 clamp(2rem, 3.8vw, 2.7rem)/1.05 var(--mono); color: var(--lcd); text-shadow: 0 0 9px rgba(57, 255, 20, .55); }
+    .num span { font-size: .82rem; color: var(--text-muted); }
+    .num.win b { color: var(--lime); }
+    .num.loss b { color: var(--heat); text-shadow: 0 0 9px rgba(251, 146, 60, .5); }
+    .num.foil { border-color: var(--gold); box-shadow: inset 0 0 12px rgba(0, 0, 0, .9), 0 0 16px rgba(250, 204, 21, .25); }
+    .num.foil b { color: var(--gold); text-shadow: 0 0 10px rgba(250, 204, 21, .6); }
 
     /* Challenges */
     .challenges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .ch { background: var(--sticker); border-radius: 12px; padding: 1.2rem 1.3rem 1.1rem; border: 2px solid transparent; }
-    .ch.done { border-color: var(--yellow); }
+    .ch { padding: 1.1rem 1.2rem; background: linear-gradient(160deg, #1b3221, #132418); border: 2px solid #2e4d35; border-radius: 16px; }
+    .ch.done { background: linear-gradient(155deg, #2b1f42, #1b3320); border-color: var(--shroom); box-shadow: 0 0 18px var(--shroom-glow); }
     .ch-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    .ch h3 { font-size: 2rem; }
-    .ch-val { font: 900 2.2rem/1 var(--display); color: var(--cobalt); white-space: nowrap; }
-    .ch-val small { font-size: 1.2rem; color: var(--ink-soft); }
-    .ch-sub { color: var(--ink-soft); margin-top: .3rem; }
-    .meter { margin-top: .9rem; height: 12px; border-radius: 999px; background: var(--page); overflow: hidden; }
-    .meter i { display: block; height: 100%; background: var(--cobalt); border-radius: 999px; }
-    .ch.done .meter i { background: var(--yellow); }
-    .ms { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
-    .ms span { font-size: .85rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink-soft); }
-    .ms span.got { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-    .ms span.next { border-color: var(--cobalt); color: var(--cobalt); }
+    .ch h3 { font-size: 1.35rem; color: var(--gold); font-weight: 900; }
+    .ch-val { font: 700 1.8rem/1 var(--mono); color: var(--lcd); text-shadow: 0 0 8px rgba(57, 255, 20, .5); white-space: nowrap; }
+    .ch-val small { font-size: 1rem; color: var(--lcd-soft); }
+    .ch-sub { color: var(--text-muted); margin-top: .35rem; font-size: .92rem; }
+    .meter { margin-top: .8rem; height: 12px; background: #0d1a10; border: 1px solid #34523a; border-radius: 999px; overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--gold), var(--heat), var(--shroom)); }
+    .ms { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
+    .ms span { font: 700 .8rem var(--mono); padding: .1rem .55rem; border-radius: 999px; border: 1px solid #2e4d35; color: var(--text-dim); background: var(--bg-deep); }
+    .ms span.got { background: var(--shroom); border-color: var(--shroom); color: #fff; }
+    .ms span.next { border-color: var(--heat); color: #fed7aa; }
+    .done-badge { display: inline-block; margin-left: .4rem; font-size: .7rem; font-weight: 800; background: var(--shroom); color: #fff; border-radius: 999px; padding: .1rem .5rem; vertical-align: middle; }
 
-    /* Spielerkarten (Sammelkarten-Format) */
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); gap: 1.1rem; }
-    .card {
-      background: var(--sticker);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      box-shadow: 0 1px 0 var(--line), 0 10px 22px -16px rgba(15, 27, 61, .45);
-    }
-    .card-head { background: var(--cobalt); color: #fff; padding: .9rem 1rem .8rem; position: relative; }
-    .card-head h3 { font-size: 2.1rem; overflow-wrap: anywhere; }
-    .card-no { position: absolute; top: .55rem; right: .8rem; font: 800 1rem var(--display); color: rgba(255, 255, 255, .55); }
-    .award { display: inline-block; margin-top: .45rem; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: .82rem; border-radius: 5px; padding: .08rem .45rem; margin-right: .25rem; }
+    /* Spielerkarten */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .card { display: flex; flex-direction: column; background: linear-gradient(160deg, #1b3221, #132418); border: 2px solid #2e4d35; border-radius: 18px; overflow: hidden; }
+    .card-head { padding: 1rem 1rem .8rem; background: radial-gradient(120% 120% at 0% 0%, rgba(168, 85, 247, .25), transparent 60%); border-bottom: 1px dashed #3d6344; }
+    .card-head h3 { font-size: 1.5rem; color: var(--gold); font-weight: 900; overflow-wrap: anywhere; }
+    .card-rank { font-size: .82rem; color: var(--lime); font-weight: 700; margin-top: .15rem; }
+    .award { display: inline-block; margin: .45rem .25rem 0 0; background: var(--shroom); color: #fff; font-weight: 800; font-size: .74rem; border-radius: 999px; padding: .1rem .55rem; box-shadow: 0 0 10px var(--shroom-glow); }
     .card-body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
-    .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
-    .card-stats b { display: block; font: 900 1.9rem/1 var(--display); }
-    .card-stats span { font-size: .8rem; color: var(--ink-soft); }
-    .card-stats .w b { color: var(--win); }
-    .card-stats .l b { color: var(--loss); }
-    .card-line { display: flex; align-items: center; gap: .6rem; font-size: .92rem; }
-    .card-line .ico { width: 40px; height: 40px; border-radius: 6px; flex: none; }
-    .card-line small { display: block; color: var(--ink-soft); font-size: .78rem; }
-    .lanes { display: flex; gap: .3rem; }
-    .lanes span { flex: 1; text-align: center; font: 800 .95rem/1.9 var(--display); border-radius: 5px; background: var(--page); color: var(--ink-soft); }
-    .lanes span.on { background: var(--cobalt); color: #fff; }
-    .card-pentas { margin-top: auto; border-radius: 8px; padding: .4rem .6rem; background: var(--foil); font-weight: 700; font-size: .9rem; }
+    .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; }
+    .card-stats > div { background: var(--lcd-bg); border-radius: 8px; text-align: center; padding: .35rem .2rem; box-shadow: inset 0 0 8px rgba(0, 0, 0, .8); }
+    .card-stats b { display: block; font: 700 1.3rem/1.1 var(--mono); color: var(--lcd); }
+    .card-stats .w b { color: var(--lime); }
+    .card-stats .l b { color: var(--heat); }
+    .card-stats span { font-size: .66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .3px; }
+    .card-line { display: flex; align-items: center; gap: .6rem; font-size: .88rem; color: var(--text-muted); }
+    .card-line b { color: var(--text-main); }
+    .card-line .ico { width: 42px; height: 42px; border-radius: 10px; flex: none; border: 1px solid #48734f; }
+    .card-line small { display: block; font-size: .76rem; }
+    .lanes-label { font-size: .74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; }
+    .lanes { display: flex; gap: .3rem; margin-top: .2rem; }
+    .lanes span { flex: 1; text-align: center; font: 700 .85rem/1.9 var(--mono); border-radius: 7px; background: var(--bg-deep); border: 1px dashed #2e4d35; color: var(--text-dim); }
+    .lanes span.on { background: linear-gradient(155deg, #2b1f42, #1b3320); border: 1px solid var(--shroom); color: #e9d5ff; }
+    .card-pentas { margin-top: auto; text-align: center; font-weight: 800; color: #1a1203; background: linear-gradient(135deg, #fef08a, var(--gold)); border-radius: 9px; padding: .35rem; box-shadow: 0 0 12px rgba(250, 204, 21, .35); }
 
-    /* Champion-Album: Sticker und leere Felder */
-    .album-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-    .chip { border: 2px solid var(--line); background: var(--sticker); color: var(--ink); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; cursor: pointer; }
-    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .7rem; }
-    .st { position: relative; border-radius: var(--radius-sticker); padding: .35rem .35rem .45rem; text-align: center; min-width: 0; }
-    .st-no { position: absolute; top: .3rem; left: .45rem; font: 800 .82rem var(--display); color: var(--ink-soft); z-index: 1; }
-    .st .ico { width: 100%; aspect-ratio: 1; border-radius: 5px; display: block; }
-    /* Platzhalterfarbe, solange ein Icon noch lädt */
-    img.ico { background: #DCE2F2; }
-    .st-name { display: block; margin-top: .3rem; font-size: .76rem; font-weight: 700; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .st.have { background: var(--sticker); box-shadow: 0 1px 0 var(--line), 0 5px 10px -8px rgba(15, 27, 61, .5); }
-    .st.have .st-no { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
-    .st.miss { border: 2px dashed var(--line); }
-    .st.miss .ico { opacity: 0; }
-    .st.miss .st-name { color: var(--ink-soft); font-weight: 400; }
-    .st-count { position: absolute; right: .3rem; top: .3rem; background: var(--yellow); color: var(--ink); font: 800 .8rem/1.3 var(--display); padding: 0 .3rem; border-radius: 4px; z-index: 1; }
-    /* Pentakill-Champion: Glitzer-Sticker */
-    .st.have.shiny { background: var(--foil); }
-    .st.have.shiny::after {
-      content: "";
-      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .7) 47%, transparent 62%);
-      background-size: 250% 100%; background-position: 120% 0;
-      transition: background-position .9s ease;
-    }
-    .st.have.shiny:hover::after { background-position: -40% 0; }
+    /* Vorratskammer: alle Champions */
+    .album-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+    .chip { background: #142719; border: 1px solid #395c40; color: var(--text-muted); border-radius: 999px; padding: .42rem .9rem; font-weight: 700; font-size: .85rem; cursor: pointer; transition: .2s; }
+    .chip:hover { border-color: var(--lime); color: var(--text-main); }
+    .chip[aria-pressed="true"] { background: var(--lime); color: #0e1e13; border-color: var(--lime); }
+    .album-box { padding: 1rem; }
+    .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: .55rem; }
+    .st { position: relative; text-align: center; min-width: 0; }
+    .st .ico { width: 100%; aspect-ratio: 1; display: block; border-radius: 10px; border: 2px solid #22382a; background: #0b170e; }
+    .st-name { display: block; margin-top: .25rem; font-size: .66rem; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dim); }
+    .st-no { display: none; }
+    .st.miss img.ico { filter: grayscale(1) brightness(.36); opacity: .8; }
+    .st.miss .ico:not(img) { opacity: .4; }
+    .st.have .ico { border-color: var(--shroom); box-shadow: 0 0 10px var(--shroom-glow); }
+    .st.have .st-name { color: #e9d5ff; font-weight: 700; }
+    .st-count { position: absolute; right: 2px; top: 2px; z-index: 1; font: 800 .62rem/1.3 var(--font); padding: 0 .25rem; border-radius: 4px; background: var(--gold); color: #1a1203; }
+    .st.have.shiny .ico { border-color: var(--gold); box-shadow: 0 0 14px rgba(250, 204, 21, .6); }
+    .st.have.shiny .st-name { color: var(--gold); }
+    img.ico { background: #13261a; }
+    .legend { margin-top: .8rem; font-size: .82rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; }
 
-    /* Rekorde & Champions */
+    /* Rekorde */
     .records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .rec { background: var(--sticker); border-radius: 12px; padding: 1.1rem 1.2rem; }
-    .rec h3 { font-size: 1.55rem; margin-bottom: .7rem; }
+    .rec { padding: 1.1rem 1.2rem; }
+    .rec h3 { font-size: 1.1rem; margin-bottom: .75rem; color: var(--text-main); }
     .rec ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
-    .rec li { display: grid; grid-template-columns: 22px 36px 1fr auto; align-items: center; gap: .55rem; }
-    .rec li .pos { font: 800 1.15rem var(--display); color: var(--ink-soft); }
-    .rec li .ico { width: 36px; height: 36px; border-radius: 6px; }
-    .rec li b { font-size: .95rem; display: block; line-height: 1.2; }
-    .rec li small { color: var(--ink-soft); font-size: .8rem; }
-    .rec li .val { font: 900 1.4rem var(--display); }
-    .rec-empty { color: var(--ink-soft); }
+    .rec li { display: grid; grid-template-columns: 20px 36px 1fr auto; align-items: center; gap: .6rem; }
+    .rec li .pos { font: 700 1rem var(--mono); color: var(--text-dim); }
+    .rec li:first-child .pos { color: var(--gold); }
+    .rec li .ico { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #48734f; }
+    .rec li b { font-size: .94rem; display: block; line-height: 1.2; }
+    .rec li small { color: var(--text-muted); font-size: .78rem; }
+    .rec li .val { font: 700 1.15rem var(--mono); color: var(--lcd); }
+    .rec-empty { color: var(--text-muted); }
     .facts { margin-top: 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    .fact { border-top: 4px solid var(--ink); padding-top: .6rem; }
-    .fact b { font: 900 2.2rem/1 var(--display); display: block; }
-    .fact span { color: var(--ink-soft); font-size: .92rem; }
+    .fact { padding: .9rem 1rem; }
+    .fact b { font: 700 2.1rem/1.1 var(--mono); color: var(--gold); display: block; text-shadow: 0 0 10px rgba(250, 204, 21, .35); }
+    .fact span { font-size: .88rem; color: var(--text-muted); }
 
-    /* Verlauf (Diagramm) */
-    .chart-box { background: var(--sticker); border-radius: 12px; padding: 1.2rem 1.2rem .8rem; }
-    .chart-legend { display: flex; gap: 1.2rem; font-size: .9rem; color: var(--ink-soft); margin-bottom: .6rem; }
+    /* Verlauf */
+    .chart-box { padding: 1.1rem 1.1rem .7rem; }
+    .chart-legend { display: flex; gap: 1.2rem; font-size: .88rem; color: var(--text-muted); margin-bottom: .5rem; }
     .chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
     #chart svg { width: 100%; height: auto; display: block; }
-    #chart text { font: 12px var(--text); fill: var(--ink-soft); }
+    #chart text { font: 12px var(--font); fill: var(--text-muted); }
 
     /* Pentakills */
-    .pentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .pentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
     .penta {
-      background: var(--foil);
-      border-radius: 14px;
-      padding: 1rem;
-      display: grid; grid-template-columns: 64px 1fr; gap: .8rem; align-items: center;
-      box-shadow: 0 10px 20px -16px rgba(15, 27, 61, .6);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: .3rem;
+      padding: 1.1rem .9rem 1rem;
+      border-radius: 18px; border: 2px solid var(--gold);
+      background: radial-gradient(circle at 50% 38%, rgba(250, 204, 21, .22), transparent 60%), linear-gradient(160deg, #3b2a12, #2b1f42 55%, #142719);
+      box-shadow: 0 0 22px rgba(250, 204, 21, .22);
     }
-    .penta .ico { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; }
-    .penta b { font: 900 1.6rem/1 var(--display); display: block; }
-    .penta span { font-size: .9rem; color: var(--ink-soft); }
-    .empty { background: var(--sticker); border-radius: 12px; padding: 1.4rem; color: var(--ink-soft); }
+    .penta-word { font-size: 1.35rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(180deg, #fffbeb, var(--gold) 50%, var(--heat)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .penta .ico { width: 92px; height: 92px; border-radius: 50%; border: 3px solid #1a1203; box-shadow: 0 0 0 4px var(--gold), 0 0 24px rgba(250, 204, 21, .45); margin: .35rem 0; }
+    .penta b { font-size: 1rem; color: #fff; background: var(--shroom); border-radius: 999px; padding: .08rem .8rem; box-shadow: 0 0 12px var(--shroom-glow); }
+    .penta span { font-size: .85rem; color: #e9d5ff; }
+    .empty { padding: 1.4rem; color: var(--text-muted); text-align: center; border-style: dashed; }
 
-    .foot { padding: 3rem 0 3.5rem; color: var(--ink-soft); font-size: .88rem; }
+    /* Abschluss */
+    .finale { margin: 2.6rem auto 0; text-align: center; padding: 2rem 1rem; }
+    .finale .ding { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+    .finale p { color: var(--text-muted); margin-top: .6rem; }
+    .foot { padding: 1.8rem 0 3rem; color: var(--text-dim); font-size: .8rem; text-align: center; }
 
-    /* Fallback-Icon (Initialen) */
-    .ico.fallback { display: grid; place-items: center; background: var(--cobalt); color: #fff; font: 800 1rem var(--display); }
+    .ico.fallback { display: grid; place-items: center; background: #27442d; color: var(--gold); font: 800 .9rem var(--font); }
 
-    /* Nur ein Moment Bewegung: Sticker "klebt" beim Laden ein */
-    @keyframes stickIn { from { transform: translateY(-8px) rotate(-3deg) scale(1.04); opacity: 0; } }
-    .cover-loaded .cover-count b { animation: stickIn .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+    /* Ein Moment Bewegung: das LCD zählt die Wins beim Laden hoch (JS) */
 
     @media (max-width: 960px) {
-      .cover-grid { grid-template-columns: 1fr; }
+      .oven { grid-template-columns: 1fr; }
       .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .records { grid-template-columns: 1fr; }
       .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      body { font-size: 16px; }
-      .wrap { width: min(1180px, 100% - 1.6rem); }
-      .cover { padding: 2.2rem 0 2.8rem; }
+      body { font-size: 15px; }
+      .wrap { width: min(1240px, 100% - 1.4rem); }
+      .oven { padding: .8rem; border-width: 4px; border-radius: 20px; }
+      .window { padding: 1rem; min-height: 0; }
+      .badge { width: 64px; height: 64px; }
       .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .challenges { grid-template-columns: 1fr; }
-      .album { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: .4rem; }
-      .st { padding: .25rem .25rem .3rem; }
-      .st-no { font-size: .7rem; top: .2rem; left: .3rem; }
-      .st-name { font-size: .62rem; }
-      .cover-grid { gap: 1.4rem; }
+      .album { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: .4rem; }
+      .st-name { font-size: .56rem; }
+      .plate { width: 130px; height: 130px; font-size: 2.6rem; }
+      .toolbar { position: static; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    /* Drucken / als PDF speichern */
     @media print {
-      body { background: #fff; font-size: 12px; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .toolbar, .slot, .album-tools, .no-print { display: none !important; }
-      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.5rem 0; }
-      .page { padding-top: 1.4rem; break-inside: avoid-page; }
-      .card, .ch, .rec, .num, .penta, .st { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .album { grid-template-columns: repeat(10, 1fr); }
+      .page { padding-top: 1.2rem; }
+      .ch, .card, .rec, .num, .penta, .st, .fact { break-inside: avoid; }
+      .album { grid-template-columns: repeat(12, 1fr); }
     }
   </style>
 </head>
 <body>
-  <header class="cover" id="cover">
-    <div class="wrap cover-grid">
-      <div id="coverText">
-        <h1 class="cover-title">Saison&shy;album <span>2026</span></h1>
-        <p class="cover-lead">Euer Rückblick auf alle Win-Challenges: Zahlen, Spielerkarten, das Champion-Album und jeder Pentakill.</p>
+  <header class="cover wrap" id="cover">
+    <div class="oven">
+      <div class="window">
+        <div class="brand">
+          <!-- Eigenes SVG: Pfadfinderhut + Mikrowellen (kein Riot-Asset) -->
+          <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="52" r="44" fill="#1b3a22" stroke="#a3e635" stroke-width="3"/>
+            <path d="M16 42 Q22 36 16 30" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M84 42 Q78 36 84 30" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M68 28 C78 12, 92 14, 86 28 C82 36, 72 36, 68 28 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+            <path d="M20 56 C20 26, 80 26, 80 56 Z" fill="#4a7c3f" stroke="#142918" stroke-width="3"/>
+            <rect x="16" y="52" width="68" height="10" rx="5" fill="#8c5828" stroke="#3b220c" stroke-width="2.5"/>
+            <circle cx="38" cy="46" r="10" fill="#fde047" stroke="#5c3a18" stroke-width="3"/>
+            <circle cx="62" cy="46" r="10" fill="#fde047" stroke="#5c3a18" stroke-width="3"/>
+            <rect x="46" y="44" width="8" height="4" fill="#5c3a18"/>
+            <circle cx="35" cy="43" r="3" fill="#ffffff" opacity="0.8"/>
+            <circle cx="59" cy="43" r="3" fill="#ffffff" opacity="0.8"/>
+            <path d="M26 62 C26 82, 74 82, 74 62 Z" fill="#d6a56e" stroke="#5c3a18" stroke-width="2.5"/>
+            <path d="M42 70 Q50 77 58 70" fill="none" stroke="#3b220c" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="30" r="4" fill="#a855f7"/>
+          </svg>
+          <h1 class="cover-title" id="coverTitle">Saison-Rückblick <span id="coverYear">2026</span>
+            <small>Was diese Saison aus der Mikrowelle kam 🍄</small></h1>
+        </div>
+        <p class="cover-lead" id="coverLead">Legt euer Backup auf den Drehteller: Kapitän Teemo gart die ganze Saison durch – Zahlen, Spielerkarten, Champions, Rekorde und jeder Pentakill.</p>
+        <div class="roster" id="roster" hidden></div>
+        <p class="quote" id="quote"></p>
       </div>
-      <div class="slot" id="slot">
-        <span class="slot-number" aria-hidden="true">#1</span>
-        <h2>Backup hier einkleben</h2>
-        <p>Zieh die Backup-Datei (.json) aus „Backup speichern“ auf dieses Feld oder wähle sie aus.</p>
-        <div class="slot-actions">
-          <button class="btn btn-yellow" type="button" id="pickBtn">Datei auswählen</button>
-          <button class="btn btn-line" type="button" id="codeBtn">Team-Code einfügen</button>
-          <button class="btn btn-line" type="button" id="liveBtn" hidden>Aktuellen Stand laden</button>
+
+      <div class="controls">
+        <!-- Vor dem Laden: Drehteller zum Ablegen -->
+        <div class="slot" id="slot">
+          <div class="plate" aria-hidden="true">🍽️</div>
+          <h2>Backup auf den Drehteller legen</h2>
+          <p>Zieh die Backup-Datei (.json) aus „Backup speichern“ hierher oder wähle sie aus.</p>
+          <div class="slot-actions">
+            <button class="btn btn-lime" type="button" id="pickBtn">📂 Datei auswählen</button>
+            <button class="btn" type="button" id="codeBtn">📥 Team-Code</button>
+            <button class="btn" type="button" id="liveBtn" hidden>📡 Aktuellen Stand laden</button>
+          </div>
+          <div class="code-area" id="codeArea" hidden>
+            <textarea id="codeInput" placeholder="Team-Code hier einfügen" aria-label="Team-Code"></textarea>
+            <div class="slot-actions" style="margin-top:.5rem"><button class="btn btn-lime" type="button" id="codeLoad">Team-Code laden</button></div>
+          </div>
+          <p class="slot-error" id="slotError" role="alert" hidden></p>
+          <p class="privacy">Die Datei bleibt auf deinem Gerät. Nichts wird hochgeladen.</p>
+          <input type="file" id="fileInput" accept="application/json,.json" hidden>
         </div>
-        <div class="code-area" id="codeArea" hidden>
-          <textarea id="codeInput" placeholder="Team-Code hier einfügen" aria-label="Team-Code"></textarea>
-          <div class="slot-actions"><button class="btn btn-yellow" type="button" id="codeLoad">Team-Code laden</button></div>
+        <!-- Nach dem Laden: LCD mit Saison-Bilanz -->
+        <div id="summary" hidden>
+          <div class="lcd">
+            <div class="lcd-big" id="lcdWins">000<small>WINS</small></div>
+            <div class="lcd-row"><span id="lcdRate">0.0% GAR</span><span id="lcdGames">000 GAMES</span></div>
+          </div>
+          <div class="heat" title="Winrate"><i id="heatBar" style="width:0%"></i></div>
+          <p class="rank"><small>Pfadfinder-Rang der Gruppe</small><span id="rank">–</span></p>
+          <p class="ding">*** DING! SAISON DURCHGEGART ***</p>
         </div>
-        <p class="slot-error" id="slotError" role="alert" hidden></p>
-        <p class="privacy">Die Datei bleibt auf deinem Gerät. Nichts wird hochgeladen.</p>
-        <input type="file" id="fileInput" accept="application/json,.json" hidden>
       </div>
     </div>
   </header>
 
   <main id="recap" hidden>
     <div class="wrap toolbar">
-      <label>Zeitraum
+      <label>⏱️ Zeitraum
         <select id="period">
           <option value="all">Ganze Saison</option>
           <option value="30">Letzte 30 Tage</option>
@@ -342,57 +405,65 @@
       </label>
       <span class="source" id="source"></span>
       <div class="btns">
-        <button class="btn btn-plain" type="button" id="againBtn">Anderes Backup laden</button>
-        <button class="btn btn-ink" type="button" onclick="window.print()">Als PDF speichern</button>
+        <button class="btn" type="button" id="againBtn">🍽️ Anderes Backup</button>
+        <button class="btn btn-lime" type="button" onclick="window.print()">💾 Als PDF speichern</button>
       </div>
     </div>
 
     <section class="page wrap" aria-labelledby="h-numbers">
-      <div class="page-head"><h2 id="h-numbers">Die Saison in Zahlen</h2><p id="numbersNote"></p></div>
+      <div class="page-head"><h2 id="h-numbers">🔥 Die Saison in Zahlen</h2><p id="numbersNote"></p></div>
       <div class="numbers" id="numbers"></div>
     </section>
 
     <section class="page wrap" aria-labelledby="h-ch">
-      <div class="page-head"><h2 id="h-ch">Challenges</h2><p>Stand der ganzen Saison, unabhängig vom gewählten Zeitraum.</p></div>
+      <div class="page-head"><h2 id="h-ch">🍄 Challenges</h2><p>Stand der ganzen Saison, unabhängig vom gewählten Zeitraum.</p></div>
       <div class="challenges" id="challenges"></div>
     </section>
 
     <section class="page wrap" aria-labelledby="h-cards">
-      <div class="page-head"><h2 id="h-cards">Spielerkarten</h2><p>Gezählt werden Games, bei denen der Spieler mit Champion eingetragen ist.</p></div>
+      <div class="page-head"><h2 id="h-cards">🎖️ Die Pfadfinder</h2><p>Gezählt werden Games, bei denen der Spieler mit Champion eingetragen ist.</p></div>
       <div class="cards" id="cards"></div>
     </section>
 
     <section class="page wrap" aria-labelledby="h-album">
-      <div class="page-head"><h2 id="h-album">Das Champion-Album</h2><p id="albumNote"></p></div>
-      <div class="album-tools" role="group" aria-label="Album filtern">
-        <button class="chip" type="button" data-album="all" aria-pressed="true">Alle Felder</button>
-        <button class="chip" type="button" data-album="have" aria-pressed="false">Eingeklebt</button>
-        <button class="chip" type="button" data-album="miss" aria-pressed="false">Fehlen noch</button>
+      <div class="page-head"><h2 id="h-album">🍽️ Die Vorratskammer</h2><p id="albumNote"></p></div>
+      <div class="album-tools" role="group" aria-label="Champions filtern">
+        <button class="chip" type="button" data-album="all" aria-pressed="true">Alle</button>
+        <button class="chip" type="button" data-album="have" aria-pressed="false">🍄 Aufgewärmt</button>
+        <button class="chip" type="button" data-album="miss" aria-pressed="false">❄️ Tiefgefroren</button>
       </div>
-      <div class="album" id="album"></div>
+      <div class="panel album-box">
+        <div class="album" id="album"></div>
+        <p class="legend"><span><i style="background:var(--shroom)"></i>aufgewärmt</span><span><i style="background:var(--gold)"></i>mit Pentakill</span><span><i style="background:#3a4a3e"></i>noch tiefgefroren</span><span>„2×“ = mehrfach gewonnen</span></p>
+      </div>
     </section>
 
     <section class="page wrap" aria-labelledby="h-rec">
-      <div class="page-head"><h2 id="h-rec">Rekorde</h2></div>
+      <div class="page-head"><h2 id="h-rec">🏆 Rekorde</h2></div>
       <div class="records" id="records"></div>
       <div class="facts" id="facts"></div>
     </section>
 
     <section class="page wrap" aria-labelledby="h-chart">
-      <div class="page-head"><h2 id="h-chart">Verlauf</h2><p id="chartNote"></p></div>
-      <div class="chart-box">
-        <div class="chart-legend"><span><i style="background:var(--win)"></i>Wins</span><span><i style="background:var(--loss)"></i>Losses</span></div>
+      <div class="page-head"><h2 id="h-chart">📈 Gar-Verlauf</h2><p id="chartNote"></p></div>
+      <div class="panel chart-box">
+        <div class="chart-legend"><span><i style="background:var(--lime)"></i>🔥 Aufgewärmt</span><span><i style="background:var(--heat)"></i>⏰ Abgelaufen</span></div>
         <div id="chart"></div>
       </div>
     </section>
 
     <section class="page wrap" aria-labelledby="h-penta">
-      <div class="page-head"><h2 id="h-penta">Pentakills</h2><p id="pentaNote"></p></div>
+      <div class="page-head"><h2 id="h-penta">👑 Pentakills</h2><p id="pentaNote"></p></div>
       <div class="pentas" id="pentas"></div>
     </section>
 
+    <section class="wrap panel finale">
+      <p class="ding">*** DING! DING! DING! ***</p>
+      <p id="finaleText"></p>
+    </section>
+
     <footer class="foot wrap">
-      Fan-Projekt, nicht von Riot Games unterstützt. League of Legends ist eine Marke von Riot Games, Inc. Champion-Icons via Riot Data Dragon.
+      🍄 Bandle-City Pfadfinderkodex §800W. Fan-Projekt, nicht von Riot Games unterstützt. League of Legends ist eine Marke von Riot Games, Inc. Champion-Icons via Riot Data Dragon.
     </footer>
   </main>
 
@@ -402,7 +473,7 @@
      Recap-Logik
      Liest das Backup-Format des Trackers: { app, exportedAt, state } oder
      direkt den state. Challenges werden über ihre ID erkannt; unbekannte
-     Challenges anhand ihrer Datenform (rounds / entries / cells).
+     anhand ihrer Datenform (rounds / entries / cells).
      ======================================================================= */
 
   /** Bekannte Challenges aus dem Tracker (Titel, Typ, Ziele). */
@@ -415,12 +486,36 @@
   const LANES = { top: "T", jungle: "J", mid: "M", adc: "A", support: "S" };
   const LANE_NAMES = { top: "Top", jungle: "Jungle", mid: "Mid", adc: "ADC", support: "Support" };
 
+  /** Ränge nach Winrate der Gruppe (wie im Tracker, für den Rückblick nach Winrate). */
+  const RANKS = [
+    [0,   "Tiefkühl-Yordle ❄️"],
+    [.35, "Auftau-Pfadfinder 🍄"],
+    [.45, "450-Watt-Buschcamper 🌿"],
+    [.52, "800-Watt-Pilzkoch 🔥"],
+    [.6,  "Drehteller-Kommandant 🍽️"],
+    [.7,  "1000-Watt-Bandle-Legende ⚡"],
+    [.8,  "OBERSTER MIKROWELLEN-TEEMO 👑"],
+  ];
+  const QUOTES = [
+    "„Kapitän Teemo im Dienst! Der Rückblick läuft auf 800 Watt.“",
+    "„Wir verlieren nicht. Wir lassen den Gegner nur sehr lange gewinnen.“",
+    "„Die Mikrowelle kennt nur zwei Zustände: Aus und Brand.“",
+    "„Unsere Winrate ist wie Mikrowellen-Lasagne: aussen heiss, innen manchmal gefroren.“",
+    "„Wer zuletzt lacht, hat den letzten Pilz gelegt.“",
+    "„Ein Yordle, ein Blasrohr, kein Gewissen.“",
+    "„Ohne Fleiss kein Preis, ohne Pilz kein Kill.“",
+  ];
+
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
   const fmtDate = iso => { if (!iso) return "–"; const [y, m, d] = iso.split("-"); return `${+d}.${+m}.${y}`; };
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const pad3 = n => String(n).padStart(3, "0");
+  const rankFor = rate => { let r = RANKS[0][1]; for (const [min, name] of RANKS) if (rate >= min) r = name; return r; };
+
+  $("#quote").textContent = QUOTES[(Math.random() * QUOTES.length) | 0];
 
   /* ---------- Champion-Daten (Data Dragon) ---------- */
   const DD = { version: null, list: [], byNorm: new Map() };
@@ -443,6 +538,7 @@
     const c = findChamp(t);
     const label = c ? c.name : String(t || "?");
     if (c && DD.version) return `<img class="ico ${extra}" src="https://ddragon.leagueoflegends.com/cdn/${DD.version}/img/champion/${encodeURIComponent(c.id)}.png" alt="${esc(label)}" loading="lazy">`;
+    if (norm(label) === "teemo") return `<span class="ico fallback ${extra}" aria-hidden="true">🍄</span>`;
     return `<span class="ico fallback ${extra}" aria-hidden="true">${esc(label.replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 2).toUpperCase() || "?")}</span>`;
   }
 
@@ -473,16 +569,16 @@
     try {
       STATE = parseBackup(raw);
     } catch {
-      showError("Diese Datei ist kein Tracker-Backup. Lade die JSON-Datei aus „Backup speichern“ oder einen Team-Code.");
+      showError("❌ Das ist kein Tracker-Backup. Leg die JSON-Datei aus „Backup speichern“ oder einen Team-Code auf den Drehteller.");
       return;
     }
     $("#slotError").hidden = true;
-    $("#slot").hidden = true;               // Ablagefeld nach dem Laden ausblenden
+    $("#slot").hidden = true;
     $("#codeArea").hidden = true;
+    $("#summary").hidden = false;
     SOURCE = sourceLabel;
-    renderAll();
+    renderAll(true);
     $("#recap").hidden = false;
-    document.querySelector("#numbers").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
   function readFile(file) {
@@ -490,12 +586,12 @@
     const reader = new FileReader();
     reader.onload = () => {
       try { useData(JSON.parse(reader.result), `Backup „${file.name}“`); }
-      catch { showError("Diese Datei lässt sich nicht lesen. Erwartet wird die JSON-Datei aus „Backup speichern“."); }
+      catch { showError("❌ Diese Datei lässt sich nicht lesen. Erwartet wird die JSON-Datei aus „Backup speichern“."); }
     };
     reader.readAsText(file);
   }
 
-  /* ---------- Spiele zusammentragen ----------
+  /* ---------- Games zusammentragen ----------
      game = { cid, win, date, champs: [{ player, champ }] }
      Übernommene Einträge (source) werden übersprungen – sie sind schon in ihrer Herkunfts-Challenge gezählt. */
   function dayOf(item) {
@@ -510,7 +606,7 @@
     if (data.cells) return "matrix";
     return null;
   }
-  function titleOf(id) { return KNOWN[id]?.title || id.replace(/[-_]/g, " ").replace(/^\w/, c => c.toUpperCase()); }
+  const titleOf = id => KNOWN[id]?.title || id.replace(/[-_]/g, " ").replace(/^\w/, c => c.toUpperCase());
 
   function collectGames(st) {
     const games = [];
@@ -542,8 +638,21 @@
   }
   const inRange = (date, [from, to]) => !from || (date && date >= from && date <= to);
 
+  /* LCD hochzählen – der eine Animationsmoment der Seite */
+  function countUp(el, to, fmt) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.innerHTML = fmt(to); return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.innerHTML = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   /* ---------- Darstellung ---------- */
-  function renderAll() {
+  function renderAll(animate = false) {
     const range = periodRange($("#period").value);
     const players = STATE.players;
     const pname = id => players.find(p => p.id === id)?.name || "Ehem. Spieler";
@@ -551,15 +660,15 @@
     const pentas = STATE.pentakills.filter(pk => inRange(dayOf(pk), range));
     const wins = games.filter(g => g.win).length;
     const losses = games.length - wins;
+    const rate = games.length ? wins / games.length : 0;
 
     // Champion- und Spieler-Bilanzen
-    const champs = new Map();      // key → { name, id, w, l, pentas, players:Set }
+    const champs = new Map();
     const pstats = new Map(players.map(p => [p.id, { w: 0, l: 0, champs: new Map() }]));
     for (const g of games) for (const { player, champ } of g.champs) {
       const ci = champInfo(champ);
-      const c = champs.get(ci.key) || { ...ci, w: 0, l: 0, pentas: 0, players: new Set() };
+      const c = champs.get(ci.key) || { ...ci, w: 0, l: 0, pentas: 0 };
       g.win ? c.w++ : c.l++;
-      if (player) c.players.add(player);
       champs.set(ci.key, c);
       const ps = pstats.get(player);
       if (ps) {
@@ -569,33 +678,33 @@
         ps.champs.set(ci.key, pc);
       }
     }
-    for (const pk of pentas) {
-      const ci = champInfo(pk.champ);
-      const c = champs.get(ci.key) || { ...ci, w: 0, l: 0, pentas: 0, players: new Set() };
-      c.pentas++;
-      champs.set(ci.key, c);
-    }
     const champList = [...champs.values()].map(c => ({ ...c, g: c.w + c.l, rate: c.w + c.l ? c.w / (c.w + c.l) : 0 }));
 
-    // --- Deckel
-    const fifty = STATE.challenges["fifty-champions"];
-    const fiftyCount = fifty ? Object.keys(fifty.entries || {}).length : 0;
+    // --- Kopf: Mikrowellen-Fenster + LCD
+    $("#coverYear").textContent = range[0] ? "" : new Date().getFullYear();
+    $("#coverLead").textContent = range[0]
+      ? `Rückblick vom ${fmtDate(range[0])} bis ${fmtDate(range[1])}.`
+      : "Kapitän Teemo hat die ganze Saison durchgegart. Hier ist, was dabei herausgekommen ist.";
+    $("#roster").hidden = false;
+    $("#roster").innerHTML = players.map(p => `<span>${esc(p.name)}</span>`).join("");
     $("#cover").classList.add("cover-loaded");
-    $("#coverText").innerHTML = `
-      <h1 class="cover-title">Saison&shy;album <span>${new Date().getFullYear()}</span></h1>
-      <div class="cover-count"><b>${wins}</b><span>${wins === 1 ? "Win" : "Wins"} ${range[0] ? "im gewählten Zeitraum" : "in dieser Saison"}</span></div>
-      <div class="roster">${players.map(p => `<span>${esc(p.name)}</span>`).join("")}</div>`;
-    $("#source").textContent = `${SOURCE}${STATE.exportedAt ? `, Stand ${new Date(STATE.exportedAt).toLocaleString("de-CH", { dateStyle: "medium", timeStyle: "short" })}` : ""}`;
+    const winsFmt = n => `${pad3(n)}<small>WINS</small>`;
+    if (animate) countUp($("#lcdWins"), wins, winsFmt); else $("#lcdWins").innerHTML = winsFmt(wins);
+    $("#lcdRate").textContent = `${(rate * 100).toFixed(1)}% GAR`;
+    $("#lcdGames").textContent = `${pad3(games.length)} GAMES`;
+    $("#heatBar").style.width = `${(rate * 100).toFixed(1)}%`;
+    $("#rank").textContent = games.length ? rankFor(rate) : "Noch nichts aufgewärmt";
+    $("#source").textContent = `${SOURCE}${STATE.exportedAt ? ` · Stand ${new Date(STATE.exportedAt).toLocaleString("de-CH", { dateStyle: "medium", timeStyle: "short" })}` : ""}`;
 
     // --- Zahlen
     const uniqueChamps = champList.filter(c => c.g > 0).length;
     $("#numbers").innerHTML = [
-      ["", games.length, "Games eingetragen"],
-      ["win", wins, "Wins"],
-      ["loss", losses, "Losses"],
+      ["", games.length, "Games in der Mikrowelle"],
+      ["win", wins, "🔥 aufgewärmt (Wins)"],
+      ["loss", losses, "⏰ abgelaufen (Losses)"],
       ["", `${pct(wins, games.length)}%`, "Winrate"],
       ["", uniqueChamps, "verschiedene Champions"],
-      ["foil", pentas.length, pentas.length === 1 ? "Pentakill" : "Pentakills"],
+      ["foil", pentas.length, pentas.length === 1 ? "👑 Pentakill" : "👑 Pentakills"],
     ].map(([cls, v, l]) => `<div class="num ${cls}"><b>${v}</b><span>${l}</span></div>`).join("");
     $("#numbersNote").textContent = range[0] ? `Vom ${fmtDate(range[0])} bis ${fmtDate(range[1])}.` : "Alles, was ihr bisher eingetragen habt.";
 
@@ -605,13 +714,13 @@
       if (!kind) return "";
       const meta = KNOWN[cid] || {};
       let value = 0, goal = meta.goal || 0, sub = "";
-      if (kind === "collection") { value = Object.keys(d.entries || {}).length; sub = `${(d.repeats || []).length} weitere Wins, ${(d.losses || []).length} Losses`; }
+      if (kind === "collection") { value = Object.keys(d.entries || {}).length; sub = `${(d.repeats || []).length} weitere Wins, ${(d.losses || []).length}× abgelaufen`; }
       if (kind === "counter") { const r = d.rounds || []; value = r.filter(x => x.win).length; sub = `${r.length} Versuche, Winrate ${pct(value, r.length)}%`; }
       if (kind === "matrix") {
         const cols = meta.columns || [...new Set(Object.keys(d.cells || {}).map(k => k.split("|")[1]))];
         goal = players.length * cols.length;
         value = players.reduce((n, p) => n + cols.filter(c => d.cells?.[`${p.id}|${c}`]).length, 0);
-        sub = `${(d.losses || []).length} Losses eingetragen`;
+        sub = `${(d.losses || []).length}× abgelaufen`;
       }
       const done = goal > 0 && value >= goal;
       const stages = [goal, ...(meta.milestones || []).map(m => (m === "all" ? DD.list.length : m))].filter(n => n && n >= goal);
@@ -619,22 +728,22 @@
       const next = uniq.find(n => value < n);
       const target = next || goal || value || 1;
       return `<article class="ch ${done ? "done" : ""}">
-        <div class="ch-top"><h3>${esc(titleOf(cid))}</h3><span class="ch-val">${value}<small>/${target}</small></span></div>
-        <p class="ch-sub">${done ? `Hauptziel geschafft${STATE.completed[cid] ? ` am ${fmtDate(STATE.completed[cid])}` : ""}. ` : ""}${esc(sub)}</p>
+        <div class="ch-top"><h3>${esc(titleOf(cid))}${done ? `<span class="done-badge">DING! 👑</span>` : ""}</h3><span class="ch-val">${value}<small>/${target}</small></span></div>
+        <p class="ch-sub">${done ? `Hauptziel durchgegart${STATE.completed[cid] ? ` am ${fmtDate(STATE.completed[cid])}` : ""}. ` : "🔥 Noch im Ofen. "}${esc(sub)}</p>
         <div class="meter"><i style="width:${Math.min(100, (value / target) * 100)}%"></i></div>
-        ${uniq.length > 1 ? `<div class="ms">${uniq.map(n => `<span class="${value >= n ? "got" : n === next ? "next" : ""}">${n === DD.list.length && meta.milestones?.includes("all") ? `Alle ${n}` : n}</span>`).join("")}</div>` : ""}
+        ${uniq.length > 1 ? `<div class="ms">${uniq.map(n => `<span class="${value >= n ? "got" : n === next ? "next" : ""}">${value >= n ? "🏅 " : n === next ? "🔥 " : "🔒 "}${n === DD.list.length && meta.milestones?.includes("all") ? `Alle ${n}` : n}</span>`).join("")}</div>` : ""}
       </article>`;
     }).join("");
 
     // --- Spielerkarten mit Awards
-    const cardsData = players.map((p, i) => {
+    const cardsData = players.map(p => {
       const s = pstats.get(p.id);
       const list = [...s.champs.values()].map(c => ({ ...c, g: c.w + c.l, rate: c.w + c.l ? c.w / (c.w + c.l) : 0 }));
       const fav = [...list].sort((a, b) => b.g - a.g || b.w - a.w)[0];
       const best = [...list].filter(c => c.g >= 3).sort((a, b) => b.rate - a.rate || b.g - a.g)[0];
       const lanes = Object.entries(STATE.challenges).filter(([cid, d]) => kindOf(cid, d) === "matrix")
         .flatMap(([, d]) => Object.keys(LANES).map(l => ({ l, on: !!d.cells?.[`${p.id}|${l}`] })));
-      return { p, no: i + 1, ...s, g: s.w + s.l, rate: s.w + s.l ? s.w / (s.w + s.l) : 0, pool: list.length, fav, best, lanes,
+      return { p, ...s, g: s.w + s.l, rate: s.w + s.l ? s.w / (s.w + s.l) : 0, pool: list.length, fav, best, lanes,
                pentas: pentas.filter(pk => pk.player === p.id).length, awards: [] };
     });
     const award = (label, pick, valid) => {
@@ -644,50 +753,51 @@
       if (top <= 0) return;
       cands.filter(c => pick(c) === top).forEach(c => c.awards.push(label));
     };
-    award("Meiste Wins", c => c.w, c => c.g > 0);
-    award("Beste Winrate", c => c.rate, c => c.g >= 5);
-    award("Pentakönig", c => c.pentas, () => true);
-    award("Grösster Champion-Pool", c => c.pool, c => c.g > 0);
-    award("Pechvogel", c => c.l, c => c.g > 0);
+    award("🔥 Meister-Pilzkoch", c => c.w, c => c.g > 0);
+    award("🎯 Präzisions-Pfadfinder", c => c.rate, c => c.g >= 5);
+    award("👑 Pentakönig", c => c.pentas, () => true);
+    award("🍽️ Grösste Vorratskammer", c => c.pool, c => c.g > 0);
+    award("❄️ Gefrierbrand", c => c.l, c => c.g > 0);
     $("#cards").innerHTML = cardsData.map(c => `
       <article class="card">
         <div class="card-head">
-          <span class="card-no">#${c.no}</span>
           <h3>${esc(c.p.name)}</h3>
+          <div class="card-rank">${c.g ? esc(rankFor(c.rate)) : "Noch tiefgefroren ❄️"}</div>
           ${c.awards.map(a => `<span class="award">${esc(a)}</span>`).join("")}
         </div>
         <div class="card-body">
           <div class="card-stats">
             <div class="w"><b>${c.w}</b><span>Wins</span></div>
-            <div class="l"><b>${c.l}</b><span>Losses</span></div>
+            <div class="l"><b>${c.l}</b><span>Abgel.</span></div>
             <div><b>${c.g ? pct(c.w, c.g) + "%" : "–"}</b><span>Winrate</span></div>
           </div>
-          ${c.fav ? `<div class="card-line">${icon(c.fav.id || c.fav.name)}<div>Lieblings-Champion<br><b>${esc(c.fav.name)}</b> <small>${plural(c.fav.g, "Game", "Games")}, ${c.fav.w} gewonnen</small></div></div>` : `<p class="card-line"><small>Noch keine Games mit Champion.</small></p>`}
-          ${c.best && c.best.key !== c.fav?.key ? `<div class="card-line">${icon(c.best.id || c.best.name)}<div>Bester Champion<br><b>${esc(c.best.name)}</b> <small>${pct(c.best.w, c.best.g)}% aus ${c.best.g} Games</small></div></div>` : ""}
-          ${c.lanes.length ? `<div><small style="color:var(--ink-soft)">Every Lane</small><div class="lanes">${c.lanes.map(x => `<span class="${x.on ? "on" : ""}" title="${LANE_NAMES[x.l]}${x.on ? " gewonnen" : " offen"}">${LANES[x.l]}</span>`).join("")}</div></div>` : ""}
-          ${c.pentas ? `<div class="card-pentas">${plural(c.pentas, "Pentakill", "Pentakills")}</div>` : ""}
+          ${c.fav ? `<div class="card-line">${icon(c.fav.id || c.fav.name)}<div>❤️ Lieblings-Champ<br><b>${esc(c.fav.name)}</b> <small>${plural(c.fav.g, "Game", "Games")}, ${c.fav.w}× aufgewärmt</small></div></div>` : `<p class="card-line"><small>Noch keine Games mit Champion.</small></p>`}
+          ${c.best && c.best.key !== c.fav?.key ? `<div class="card-line">${icon(c.best.id || c.best.name)}<div>🏅 Bester Champ<br><b>${esc(c.best.name)}</b> <small>${pct(c.best.w, c.best.g)}% aus ${c.best.g} Games</small></div></div>` : ""}
+          ${c.lanes.length ? `<div><span class="lanes-label">🗺️ Every Lane</span><div class="lanes">${c.lanes.map(x => `<span class="${x.on ? "on" : ""}" title="${LANE_NAMES[x.l]}${x.on ? " durchgegart" : " noch offen"}">${LANES[x.l]}</span>`).join("")}</div></div>` : ""}
+          ${c.pentas ? `<div class="card-pentas">👑 ${plural(c.pentas, "Pentakill", "Pentakills")}</div>` : ""}
         </div>
       </article>`).join("");
 
-    // --- Champion-Album
-    const won = new Map();      // championId/key → Anzahl Wins in 50 Champions
+    // --- Vorratskammer: alle Champions
+    const fifty = STATE.challenges["fifty-champions"];
+    const fiftyCount = fifty ? Object.keys(fifty.entries || {}).length : 0;
+    const won = new Map();
     if (fifty) {
       for (const e of Object.values(fifty.entries || {})) { const k = champInfo(e.champId || e.name).key; won.set(k, (won.get(k) || 0) + 1); }
       for (const e of fifty.repeats || []) { const k = champInfo(e.champId || e.name).key; if (won.has(k)) won.set(k, won.get(k) + 1); }
     }
     const shiny = new Set(STATE.pentakills.map(pk => champInfo(pk.champ).key));
     const slots = DD.list.length
-      ? DD.list.map(c => ({ key: c.id, name: c.name, no: c.no, have: won.has(c.id), count: won.get(c.id) || 0 }))
-      : [...won.entries()].map(([k, n], i) => ({ key: k, name: findChamp(k)?.name || k.replace(/^txt:/, ""), no: i + 1, have: true, count: n }));
-    for (const [k, n] of won) if (DD.list.length && !findChamp(k)) slots.push({ key: k, name: k.replace(/^txt:/, ""), no: "+", have: true, count: n });
+      ? DD.list.map(c => ({ key: c.id, name: c.name, have: won.has(c.id), count: won.get(c.id) || 0 }))
+      : [...won.entries()].map(([k, n]) => ({ key: k, name: findChamp(k)?.name || k.replace(/^txt:/, ""), have: true, count: n }));
+    for (const [k, n] of won) if (DD.list.length && !findChamp(k)) slots.push({ key: k, name: k.replace(/^txt:/, ""), have: true, count: n });
     $("#albumNote").textContent = fifty
-      ? `${fiftyCount} von ${DD.list.length || "?"} Champions eingeklebt. Jeder Sticker ist ein ARAM-Win, Glitzer heisst Pentakill.`
+      ? `${fiftyCount} von ${DD.list.length || "?"} Champions in „50 Champions“ aufgewärmt, ${Math.max(0, (DD.list.length || fiftyCount) - fiftyCount)} noch tiefgefroren.`
       : "In diesem Backup gibt es keine Champion-Sammlung.";
     $("#album").innerHTML = slots.map(s => `
-      <div class="st ${s.have ? "have" : "miss"} ${s.have && shiny.has(s.key) ? "shiny" : ""}" data-have="${s.have ? 1 : 0}" title="${esc(s.name)}${s.have ? (s.count > 1 ? `, ${s.count}× gewonnen` : ", gewonnen") : ", fehlt noch"}">
-        <span class="st-no">${s.no}</span>
+      <div class="st ${s.have ? "have" : "miss"} ${s.have && shiny.has(s.key) ? "shiny" : ""}" data-have="${s.have ? 1 : 0}" title="${esc(s.name)}${s.have ? (s.count > 1 ? `: ${s.count}× aufgewärmt` : ": aufgewärmt") : ": noch tiefgefroren"}">
         ${s.count > 1 ? `<span class="st-count">${s.count}×</span>` : ""}
-        ${s.have ? icon(s.key) : `<span class="ico"></span>`}
+        ${icon(s.key)}
         <span class="st-name">${esc(s.name)}</span>
       </div>`).join("");
     applyAlbumFilter();
@@ -695,42 +805,47 @@
     // --- Rekorde
     const played = champList.filter(c => c.g > 0);
     const lists = [
-      ["Am meisten gespielt", [...played].sort((a, b) => b.g - a.g || b.w - a.w), c => `${c.g}`, c => `${c.w} Wins, ${c.l} Losses`],
-      ["Beste Winrate", [...played].filter(c => c.g >= 3).sort((a, b) => b.rate - a.rate || b.g - a.g), c => `${pct(c.w, c.g)}%`, c => `aus ${plural(c.g, "Game", "Games")}`],
-      ["Am häufigsten verloren", [...played].filter(c => c.l > 0).sort((a, b) => b.l - a.l || a.w - b.w), c => `${c.l}`, c => `bei ${plural(c.g, "Game", "Games")}`],
+      ["🔁 Am meisten in der Mikrowelle", [...played].sort((a, b) => b.g - a.g || b.w - a.w), c => `${c.g}`, c => `${c.w}× aufgewärmt, ${c.l}× abgelaufen`],
+      ["🎯 Beste Winrate", [...played].filter(c => c.g >= 3).sort((a, b) => b.rate - a.rate || b.g - a.g), c => `${pct(c.w, c.g)}%`, c => `aus ${plural(c.g, "Game", "Games")}`],
+      ["⏰ Am häufigsten abgelaufen", [...played].filter(c => c.l > 0).sort((a, b) => b.l - a.l || a.w - b.w), c => `${c.l}`, c => `bei ${plural(c.g, "Game", "Games")}`],
     ];
     $("#records").innerHTML = lists.map(([title, arr, val, sub]) => `
-      <div class="rec"><h3>${title}</h3>
+      <div class="panel rec"><h3>${title}</h3>
         ${arr.length ? `<ol>${arr.slice(0, 5).map((c, i) => `<li><span class="pos">${i + 1}</span>${icon(c.id || c.name)}<span><b>${esc(c.name)}</b><small>${sub(c)}</small></span><span class="val">${val(c)}</span></li>`).join("")}</ol>`
-          : `<p class="rec-empty">${title === "Beste Winrate" ? "Erst ab 3 Games pro Champion." : "Noch keine Games mit Champion."}</p>`}
+          : `<p class="rec-empty">${title.includes("Winrate") ? "Erst ab 3 Games pro Champion." : "Noch keine Games mit Champion."}</p>`}
       </div>`).join("");
 
-    // Serien und Fakten
     let bestW = 0, bestL = 0, cw = 0, cl = 0;
     for (const g of games) { if (g.win) { cw++; cl = 0; } else { cl++; cw = 0; } bestW = Math.max(bestW, cw); bestL = Math.max(bestL, cl); }
     const perDay = new Map();
     for (const g of games) if (g.date) perDay.set(g.date, (perDay.get(g.date) || 0) + 1);
     const busiest = [...perDay.entries()].sort((a, b) => b[1] - a[1])[0];
     $("#facts").innerHTML = [
-      [bestW, "Wins am Stück, die längste Serie"],
-      [bestL, "Losses am Stück, die längste Pechsträhne"],
-      [busiest ? busiest[1] : 0, busiest ? `Games am ${fmtDate(busiest[0])}, eurem aktivsten Tag` : "Games am aktivsten Tag"],
-      [perDay.size, perDay.size === 1 ? "Spieltag mit Einträgen" : "Spieltage mit Einträgen"],
-    ].map(([v, l]) => `<div class="fact"><b>${v}</b><span>${l}</span></div>`).join("");
+      [bestW, "🔥 Wins am Stück – die heisseste Serie"],
+      [bestL, "❄️ Abgelaufen am Stück – die längste Kältewelle"],
+      [busiest ? busiest[1] : 0, busiest ? `🍽️ Games am ${fmtDate(busiest[0])}, eurem aktivsten Tag` : "🍽️ Games am aktivsten Tag"],
+      [perDay.size, perDay.size === 1 ? "📅 Spieltag mit Einträgen" : "📅 Spieltage mit Einträgen"],
+    ].map(([v, l]) => `<div class="panel fact"><b>${v}</b><span>${l}</span></div>`).join("");
 
-    renderChart(games, range);
+    renderChart(games);
 
     // --- Pentakills
-    $("#pentaNote").textContent = pentas.length ? "Fünf auf einen Streich." : "";
+    $("#pentaNote").textContent = pentas.length ? "Fünf auf einen Streich – Kapitän Teemo salutiert." : "";
     $("#pentas").innerHTML = pentas.length
       ? [...pentas].sort((a, b) => (dayOf(b) || "").localeCompare(dayOf(a) || "")).map(pk => `
-        <article class="penta">${icon(pk.champ)}<div><b>${esc(pname(pk.player))}</b>
-          <span>${esc(findChamp(pk.champ)?.name || pk.champ)}${pk.mode ? `, ${esc(pk.mode)}` : ""}<br>${fmtDate(dayOf(pk))}${pk.note ? `<br>„${esc(pk.note)}“` : ""}</span></div></article>`).join("")
-      : `<p class="empty">In diesem Zeitraum gab es noch keinen Pentakill.</p>`;
+        <article class="penta"><span class="penta-word">Pentakill</span>${icon(pk.champ)}<b>${esc(pname(pk.player))}</b>
+          <span>${esc(findChamp(pk.champ)?.name || pk.champ)}${pk.mode ? `, ${esc(pk.mode)}` : ""}<br>${fmtDate(dayOf(pk))}${pk.note ? `<br>„${esc(pk.note)}“` : ""}</span></article>`).join("")
+      : `<p class="panel empty">🍄 In diesem Zeitraum gab es noch keinen Pentakill. Kapitän Teemo wartet geduldig im Busch.</p>`;
+
+    // --- Abschluss
+    const top = [...cardsData].sort((a, b) => b.w - a.w)[0];
+    $("#finaleText").textContent = games.length
+      ? `${plural(games.length, "Game", "Games")}, ${wins}× aufgewärmt, ${losses}× abgelaufen${pentas.length ? `, ${plural(pentas.length, "Pentakill", "Pentakills")}` : ""}.${top && top.w ? ` Meister-Pilzkoch: ${top.p.name} mit ${top.w} Wins.` : ""} Gut gegart, Pfadfinder!`
+      : "Noch nichts in der Mikrowelle. Zeit fürs erste Game!";
   }
 
   /* Diagramm: Wins nach oben, Losses nach unten, pro Tag oder pro Woche */
-  function renderChart(games, range) {
+  function renderChart(games) {
     const box = $("#chart");
     const dated = games.filter(g => g.date);
     if (!dated.length) { box.innerHTML = `<p class="rec-empty">Noch keine Games mit Datum.</p>`; $("#chartNote").textContent = ""; return; }
@@ -743,28 +858,27 @@
       return x.toISOString().slice(0, 10);
     };
     const buckets = new Map();
-    // Lückenlose Achse
     const step = weekly ? 7 : 1;
     const start = new Date(keyOf(dated[0].date) + "T12:00:00");
-    for (let d = new Date(start); d <= last; d.setDate(d.getDate() + step)) buckets.set(d.toISOString().slice(0, 10), { w: 0, l: 0 });
-    for (const g of dated) { const b = buckets.get(keyOf(g.date)) || { w: 0, l: 0 }; g.win ? b.w++ : b.l++; buckets.set(keyOf(g.date), b); }
-    const arr = [...buckets.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    for (let d = new Date(start); d <= new Date(last.getTime() + 864e5); d.setDate(d.getDate() + step)) buckets.set(d.toISOString().slice(0, 10), { w: 0, l: 0 });
+    for (const g of dated) { const k = keyOf(g.date); const b = buckets.get(k) || { w: 0, l: 0 }; g.win ? b.w++ : b.l++; buckets.set(k, b); }
+    const arr = [...buckets.entries()].filter(([, b]) => true).sort((a, b) => a[0].localeCompare(b[0]));
     const max = Math.max(1, ...arr.map(([, b]) => Math.max(b.w, b.l)));
     const W = 1000, H = 260, pad = 28, mid = H / 2, bw = (W - pad * 2) / arr.length;
     const bar = Math.max(2, Math.min(40, bw * .7));
     const scale = (mid - 24) / max;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wins und Losses ${weekly ? "pro Woche" : "pro Tag"}">
-      <line x1="${pad}" x2="${W - pad}" y1="${mid}" y2="${mid}" stroke="#C8D0E4" stroke-width="2"/>`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Aufgewärmt und abgelaufen ${weekly ? "pro Woche" : "pro Tag"}">
+      <line x1="${pad}" x2="${W - pad}" y1="${mid}" y2="${mid}" stroke="#35583c" stroke-width="2"/>`;
     arr.forEach(([k, b], i) => {
       const x = pad + i * bw + (bw - bar) / 2;
-      if (b.w) svg += `<rect x="${x}" y="${mid - b.w * scale}" width="${bar}" height="${b.w * scale}" rx="3" fill="#2340C8"><title>${fmtDate(k)}: ${b.w} Wins</title></rect>`;
-      if (b.l) svg += `<rect x="${x}" y="${mid + 2}" width="${bar}" height="${b.l * scale}" rx="3" fill="#E5432F"><title>${fmtDate(k)}: ${b.l} Losses</title></rect>`;
+      if (b.w) svg += `<rect x="${x}" y="${mid - b.w * scale}" width="${bar}" height="${b.w * scale}" rx="4" fill="#a3e635"><title>${fmtDate(k)}: ${b.w}× aufgewärmt</title></rect>`;
+      if (b.l) svg += `<rect x="${x}" y="${mid + 2}" width="${bar}" height="${b.l * scale}" rx="4" fill="#fb923c"><title>${fmtDate(k)}: ${b.l}× abgelaufen</title></rect>`;
     });
     const labelEvery = Math.ceil(arr.length / 8);
     arr.forEach(([k], i) => { if (i % labelEvery === 0) svg += `<text x="${pad + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle">${fmtDate(k).replace(/\.\d{4}$/, "")}</text>`; });
-    svg += `<text x="${pad}" y="14">${max} Wins</text><text x="${pad}" y="${H - 18}">${max} Losses</text></svg>`;
+    svg += `<text x="${pad}" y="14">${max} Wins</text><text x="${pad}" y="${H - 18}">${max} abgelaufen</text></svg>`;
     box.innerHTML = svg;
-    $("#chartNote").textContent = weekly ? "Pro Woche, Wins oben, Losses unten." : "Pro Tag, Wins oben, Losses unten.";
+    $("#chartNote").textContent = weekly ? "Pro Woche: aufgewärmt oben, abgelaufen unten." : "Pro Tag: aufgewärmt oben, abgelaufen unten.";
   }
 
   function applyAlbumFilter() {
@@ -781,29 +895,29 @@
   ["dragenter", "dragover"].forEach(t => slot.addEventListener(t, e => { e.preventDefault(); slot.classList.add("drag"); }));
   ["dragleave", "drop"].forEach(t => slot.addEventListener(t, e => { e.preventDefault(); slot.classList.remove("drag"); }));
   slot.addEventListener("drop", e => readFile(e.dataTransfer.files[0]));
-  // Datei überall auf der Seite fallen lassen
   document.addEventListener("dragover", e => e.preventDefault());
   document.addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
 
   $("#codeBtn").addEventListener("click", () => { $("#codeArea").hidden = !$("#codeArea").hidden; $("#codeInput").focus(); });
   $("#codeLoad").addEventListener("click", () => {
     const code = $("#codeInput").value.replace(/\s+/g, "");
-    if (!code) { showError("Füge zuerst einen Team-Code ein."); return; }
+    if (!code) { showError("📥 Füge zuerst einen Team-Code ein."); return; }
     try { useData(JSON.parse(decodeURIComponent(escape(atob(code)))), "Team-Code"); }
-    catch { showError("Dieser Team-Code ist ungültig. Kopiere ihn nochmals vollständig aus dem Tracker."); }
+    catch { showError("❌ Dieser Team-Code ist ungültig. Kopiere ihn nochmals vollständig aus dem Tracker."); }
   });
   $("#liveBtn").addEventListener("click", async () => {
     try {
       const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
       useData(await res.json(), "Aktueller Stand der Website");
-    } catch { showError("Der aktuelle Stand liess sich nicht laden. Lade stattdessen eine Backup-Datei."); }
+    } catch { showError("📡 Der aktuelle Stand liess sich nicht laden. Leg stattdessen eine Backup-Datei auf den Drehteller."); }
   });
   $("#againBtn").addEventListener("click", () => {
-    $("#slot").hidden = false;
+    $("#summary").hidden = true;
+    slot.hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
     $("#pickBtn").focus({ preventScroll: true });
   });
-  $("#period").addEventListener("change", () => STATE && renderAll());
+  $("#period").addEventListener("change", () => STATE && renderAll(true));
   document.querySelectorAll(".album-tools .chip").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".album-tools .chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     applyAlbumFilter();
