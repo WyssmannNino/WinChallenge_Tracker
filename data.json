@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T02:49:07.847Z",
+ "exportedAt": "2026-11-29T03:09:05.286Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -560,6 +560,27 @@
       "player": "mwze5oupcf67l2",
       "date": "2026-11-29",
       "addedAt": 1795918816548
+     },
+     "Veigar": {
+      "name": "Veigar",
+      "champId": "Veigar",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795921677699
+     },
+     "Jax": {
+      "name": "Jax",
+      "champId": "Jax",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795921683384
+     },
+     "Akshan": {
+      "name": "Akshan",
+      "champId": "Akshan",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795921704935
      }
     },
     "losses": [
@@ -908,6 +929,14 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-28",
       "addedAt": 1795867827719
+     },
+     {
+      "id": "mx19f49g0ya5l7",
+      "name": "Zoe",
+      "champId": "Zoe",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795921715284
      }
     ]
    },
@@ -1179,7 +1208,11 @@
    "fifty-champions": "2026-11-28",
    "every-lane": "2026-11-28"
   },
-  "milestones": {},
+  "milestones": {
+   "fifty-champions": {
+    "75": "2026-11-29"
+   }
+  },
   "pentakills": [
    {
     "id": "mwzoazizdd85mt",
@@ -1218,6 +1251,6 @@
     "champ": "Diana"
    }
   ],
-  "updatedAt": "2026-11-29T02:48:37.844Z"
+  "updatedAt": "2026-11-29T03:08:35.284Z"
  }
 }
