@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T13:06:22.018Z",
+ "exportedAt": "2026-11-29T13:27:23.378Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -1002,6 +1002,46 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-29",
       "addedAt": 1795920517844
+     },
+     {
+      "id": "mx1vhdtgkn3qch",
+      "name": "Braum",
+      "champId": "Braum",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795958772531
+     },
+     {
+      "id": "mx1vhk6tskw4oj",
+      "name": "Wukong",
+      "champId": "MonkeyKing",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795958780789
+     },
+     {
+      "id": "mx1vhoxn3bcdm5",
+      "name": "Anivia",
+      "champId": "Anivia",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795958786939
+     },
+     {
+      "id": "mx1vht6mec8fd2",
+      "name": "Varus",
+      "champId": "Varus",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795958792446
+     },
+     {
+      "id": "mx1vi9c1e4q83p",
+      "name": "Bel'Veth",
+      "champId": "Belveth",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795958813377
      }
     ],
     "repeats": [
@@ -1368,6 +1408,6 @@
     "champ": "Hecarim"
    }
   ],
-  "updatedAt": "2026-11-29T13:05:52.017Z"
+  "updatedAt": "2026-11-29T13:26:53.377Z"
  }
 }
