@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T01:45:06.067Z",
+ "exportedAt": "2026-11-29T02:04:39.174Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -504,6 +504,34 @@
       "player": "mwze5oupvpqjvs",
       "date": "2026-11-29",
       "addedAt": 1795913952778
+     },
+     "Diana": {
+      "name": "Diana",
+      "champId": "Diana",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795917855678
+     },
+     "Nautilus": {
+      "name": "Nautilus",
+      "champId": "Nautilus",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795917861538
+     },
+     "Lulu": {
+      "name": "Lulu",
+      "champId": "Lulu",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795917868524
+     },
+     "Kindred": {
+      "name": "Kindred",
+      "champId": "Kindred",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795917876741
      }
     },
     "losses": [
@@ -1119,8 +1147,17 @@
     "date": "2026-11-29",
     "note": "",
     "champ": "Olaf"
+   },
+   {
+    "id": "mx1744p5b2ixdp",
+    "addedAt": 1795917843401,
+    "player": "mwze5oupb27ufe",
+    "mode": "ARAM",
+    "date": "2026-11-29",
+    "note": "",
+    "champ": "Diana"
    }
   ],
-  "updatedAt": "2026-11-29T01:44:36.066Z"
+  "updatedAt": "2026-11-29T02:04:36.741Z"
  }
 }
