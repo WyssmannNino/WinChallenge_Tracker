@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T14:59:24.058Z",
+ "exportedAt": "2026-11-29T15:26:41.913Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -1166,6 +1166,46 @@
       "player": "mwze5oupcf67l2",
       "date": "2026-11-29",
       "addedAt": 1795963013962
+     },
+     {
+      "id": "mx1zqwvo95vt6i",
+      "name": "Talon",
+      "champId": "Talon",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795965935604
+     },
+     {
+      "id": "mx1zr1kyofs0gq",
+      "name": "Karma",
+      "champId": "Karma",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795965941698
+     },
+     {
+      "id": "mx1zr62ymnrh70",
+      "name": "Akali",
+      "champId": "Akali",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795965947530
+     },
+     {
+      "id": "mx1zred0cll9pb",
+      "name": "Rammus",
+      "champId": "Rammus",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795965958260
+     },
+     {
+      "id": "mx1zrow6tlbwet",
+      "name": "Sejuani",
+      "champId": "Sejuani",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795965971910
      }
     ],
     "repeats": [
@@ -1557,6 +1597,6 @@
     "champ": "Hecarim"
    }
   ],
-  "updatedAt": "2026-11-29T14:58:54.056Z"
+  "updatedAt": "2026-11-29T15:26:11.911Z"
  }
 }
