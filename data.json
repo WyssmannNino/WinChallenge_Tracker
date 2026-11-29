@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T14:14:10.850Z",
+ "exportedAt": "2026-11-29T14:37:23.963Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -1091,6 +1091,46 @@
       "player": "mwze5oupb27ufe",
       "date": "2026-11-29",
       "addedAt": 1795958813377
+     },
+     {
+      "id": "mx1xznawfalfhc",
+      "name": "Sivir",
+      "champId": "Sivir",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795962983864
+     },
+     {
+      "id": "mx1xzrzji6hfji",
+      "name": "Kassadin",
+      "champId": "Kassadin",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795962989935
+     },
+     {
+      "id": "mx1xzy69r99k72",
+      "name": "Ziggs",
+      "champId": "Ziggs",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795962997953
+     },
+     {
+      "id": "mx1y042xg4xwgk",
+      "name": "Tahm Kench",
+      "champId": "TahmKench",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795963005609
+     },
+     {
+      "id": "mx1y0aiygbxqn4",
+      "name": "Volibear",
+      "champId": "Volibear",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795963013962
      }
     ],
     "repeats": [
@@ -1481,6 +1521,6 @@
     "champ": "Hecarim"
    }
   ],
-  "updatedAt": "2026-11-29T14:14:07.634Z"
+  "updatedAt": "2026-11-29T14:36:53.962Z"
  }
 }
