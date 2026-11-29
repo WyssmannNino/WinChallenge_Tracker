@@ -1,7 +1,7 @@
 {
  "app": "lol-win-challenge-tracker",
  "format": 1,
- "exportedAt": "2026-11-29T00:37:14.129Z",
+ "exportedAt": "2026-11-29T00:59:42.780Z",
  "state": {
   "app": "lol-win-challenge-tracker",
   "version": 1,
@@ -469,6 +469,41 @@
       "addedAt": 1795903412357,
       "source": "first-roll",
       "roundId": "mx0yitmt4zzftk"
+     },
+     "Garen": {
+      "name": "Garen",
+      "champId": "Garen",
+      "player": "mwze5oupj1p1ao",
+      "date": "2026-11-29",
+      "addedAt": 1795913912087
+     },
+     "Nami": {
+      "name": "Nami",
+      "champId": "Nami",
+      "player": "mwze5oupcf67l2",
+      "date": "2026-11-29",
+      "addedAt": 1795913920229
+     },
+     "Xayah": {
+      "name": "Xayah",
+      "champId": "Xayah",
+      "player": "mwze5oupb27ufe",
+      "date": "2026-11-29",
+      "addedAt": 1795913925362
+     },
+     "Aphelios": {
+      "name": "Aphelios",
+      "champId": "Aphelios",
+      "player": "mwze5oupaeqjjh",
+      "date": "2026-11-29",
+      "addedAt": 1795913933116
+     },
+     "Cassiopeia": {
+      "name": "Cassiopeia",
+      "champId": "Cassiopeia",
+      "player": "mwze5oupvpqjvs",
+      "date": "2026-11-29",
+      "addedAt": 1795913952778
      }
     },
     "losses": [
@@ -1045,6 +1080,6 @@
     "champ": "Gangplank"
    }
   ],
-  "updatedAt": "2026-11-29T00:36:44.126Z"
+  "updatedAt": "2026-11-29T00:59:12.778Z"
  }
 }
